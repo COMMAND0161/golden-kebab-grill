@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Golden Kebab &amp; Grill — Ordina Online</title>
+<style>body{margin:0;background:#fffaf3;color:#221407;font-family:system-ui,sans-serif;display:grid;place-items:center;min-height:100vh}div{text-align:center;padding:24px}h1{color:#b8860b}</style>
+</head><body><div><h1>Golden Kebab &amp; Grill</h1><p>Caricamento menu…</p></div>
+<script>
+(async()=>{
+  try{
+    if('serviceWorker' in navigator){
+      const reg=await navigator.serviceWorker.register('sw.js');
+      if(!navigator.serviceWorker.controller && !sessionStorage.getItem('gk-sw')){
+        sessionStorage.setItem('gk-sw','1');
+        await navigator.serviceWorker.ready;
+        location.reload(); return;
+      }
+    }
+    let b='';
+    for(let i=1;i<20;i++){
+      const r=await fetch('index.html.b64.part'+String(i).padStart(2,'0'));
+      if(!r.ok) break;
+      b+=await r.text();
+    }
+    const bin=atob(b.replace(/\s/g,''));
+    const bytes=new Uint8Array(bin.length);
+    for(let i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i);
+    const html=new TextDecoder('utf-8').decode(bytes);
+    document.open(); document.write(html); document.close();
+  }catch(err){
+    document.body.innerHTML='<div><h1>Golden Kebab &amp; Grill</h1><p>Menu non disponibile. Chiama o WhatsApp: <a href="https://wa.me/393508014520">350 801 4520</a></p></div>';
+  }
+})();
+</script></body></html>
