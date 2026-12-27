@@ -672,6 +672,7 @@ footer{padding:4px 16px 78px!important}
 .order-row a{min-height:58px;display:flex;align-items:center;justify-content:center;border-radius:16px;font-weight:900;text-decoration:none;color:#1c0d00;background:#fff6e9}
 .order-row a:first-child{background:#25d366}.order-row a:nth-child(2){background:#ffc244}
 @media(max-width:700px){.order-row{grid-template-columns:1fr}}
+.current-offers{max-width:1120px;margin:18px auto 0;padding:0 12px}.current-offers[hidden]{display:none!important}.current-offers h2{color:#f5e6c8;font-size:28px;margin:0 0 12px}.offer-card{background:linear-gradient(135deg,#3a1c00,#17100b);border:2px solid #f2b33d;border-radius:22px;padding:18px;color:#fff6e9;display:flex;gap:14px;align-items:center}.offer-icon{font-size:38px}.offer-card h3{margin:0;font-size:22px}.offer-card p{margin:4px 0;color:#ffd98a}.offer-price{font-size:24px;font-weight:900;color:#ffc244}.offer-card button{margin-left:auto;background:#25d366;border:0;border-radius:999px;padding:12px 16px;font-weight:900;cursor:pointer}
 </style></head>
 <body>
 
@@ -724,6 +725,7 @@ footer{padding:4px 16px 78px!important}
 <button class="file-card" type="button" data-food-file="pizza" aria-expanded="false"><img src="assets/pizza.jpg" alt="Pizza Margherita"><span>Pizza<small>All pizza varieties</small></span></button>
 </div>
 </section>
+<section class="current-offers" id="currentOffers" aria-label="Current offers" hidden><h2 id="currentOffersTitle">🎁 Offerte attuali per te</h2><div id="currentOffersList"></div></section>
 <div id="menuRoot" aria-live="polite"></div>
 <section class="order-simple" aria-label="Order">
 <h2>Ordina</h2>
@@ -1166,7 +1168,7 @@ document.querySelectorAll("[data-food-file]").forEach(function(btn){btn.addEvent
 });});
 function renderMainMenu(){
   var root=$("#mainMenuRoot");if(!root)return;root.innerHTML="";
-  MENU.slice().sort(function(a,b){if(a.n==null&&b.n==null)return 0;if(a.n==null)return 1;if(b.n==null)return -1;return a.n-b.n;}).forEach(function(m){
+  MENU.filter(function(m){return m.cat!=="__promo";}).sort(function(a,b){if(a.n==null&&b.n==null)return 0;if(a.n==null)return 1;if(b.n==null)return -1;return a.n-b.n;}).forEach(function(m){
     var card=document.createElement("article");card.className="card";
     card.innerHTML='<div class="ph" data-detail="'+m.id+'"><img src="'+m.img+'" alt="'+itemName(m)+'" loading="lazy"></div>'+
     '<div class="body"><h3 data-detail="'+m.id+'">'+(m.n?'<span class="num-badge">'+m.n+'</span>':'')+itemName(m)+'</h3>'+
@@ -1936,7 +1938,19 @@ if(fbSendEl){
    offer_kebab_bibita (€7 card), offer_menu_kebab (€9.50 Menù card), is_open, open_time, close_time.
    Columns: key,title,price,active,description,note — for is_open/open_time/close_time the value
    sits in the price column. If the fetch fails, the built-in values above stay untouched. */
-var LIVE = {loaded:false, isOpen:null, openTime:"", closeTime:"", menu:{}, bibita:{}};
+var LIVE = {loaded:false, isOpen:null, openTime:"", closeTime:"", menu:{}, bibita:{}, offers:[]};
+var LIVE_DEFAULTS={menuPrice:9.50,bibitaPrice:7.00};
+function renderOffers(){
+  var sec=document.getElementById("currentOffers"),list=document.getElementById("currentOffersList");if(!sec||!list)return;
+  var offers=(LIVE.offers||[]).filter(function(o){return o&&o.title;});
+  sec.hidden=!offers.length;list.innerHTML="";
+  document.getElementById("currentOffersTitle").textContent="🎁 "+(lang==="it"?"Offerte attuali per te":"Current offers for you");
+  offers.forEach(function(o){var card=document.createElement("article");card.className="offer-card";
+    card.innerHTML='<div class="offer-icon" aria-hidden="true">🎁</div><div><h3></h3><p></p>'+(o.price!=null?'<span class="offer-price">'+eur(o.price)+'</span>':'')+'</div><button type="button">'+(lang==="it"?"Ordina":"Order")+'</button>';
+    card.querySelector("h3").textContent=o.title;card.querySelector("p").textContent=o.desc||"";
+    card.querySelector("button").addEventListener("click",function(){var item=o.itemId?findItem(o.itemId):null;if(item){addLine(item.id,1,o.price!=null?o.price:item.price,o.title);openDrawer();}else{window.open("https://wa.me/393508014520?text="+encodeURIComponent(o.title),"_blank");}});
+    list.appendChild(card);});
+}
 function parseCsv(text){
   var rows = [], row = [], cur = "", inQ = false;
   for(var i = 0; i < text.length; i++){
@@ -1960,6 +1974,7 @@ function parsePriceStr(s){
   return isNaN(v) ? null : v;
 }
 function applyLiveToDom(){
+  renderOffers();
   if(!LIVE.loaded) return;
   var mp = document.getElementById("dealMenuPrice"); if(mp && LIVE.menu.price != null) mp.textContent = eur(LIVE.menu.price);
   var msp = document.getElementById("bsMenuPrice"); if(msp && LIVE.menu.price != null) msp.textContent = eur(LIVE.menu.price);
@@ -1997,8 +2012,9 @@ function applyLiveToDom(){
     }
   }
 }
+var liveLoading=false;
 function loadLiveControl(){
-  if(!window.fetch) return;
+  if(!window.fetch || liveLoading) return; liveLoading=true;
   var url = "https://docs.google.com/spreadsheets/d/1QUH6FL9fvdQsnQTWZWDXA-Jeb6FMLV5RbiuxC16M4e4/gviz/tq?tqx=out:csv&sheet=Control&_cb=" + Date.now();
   fetch(url, {cache:"no-store"}).then(function(r){
     if(!r.ok) throw new Error("http " + r.status);
@@ -2009,7 +2025,7 @@ function loadLiveControl(){
       if(!row || !row[0]) return;
       var key = String(row[0]).trim().toLowerCase();
       if(!key || key === "key") return;
-      data[key] = {title:(row[1] || "").trim(), price:(row[2] || "").trim(), active:(row[3] || "").trim(), desc:(row[4] || "").trim()};
+      data[key] = {title:(row[1] || "").trim(), price:(row[2] || "").trim(), active:(row[3] || "").trim(), desc:(row[4] || "").trim(), note:(row[5] || "").trim()};
     });
     function applyOffer(store, row){
       if(!row) return;
@@ -2019,8 +2035,16 @@ function loadLiveControl(){
       if(row.title) store.title = row.title;
       if(row.desc) store.desc = row.desc;
     }
+    LIVE.menu={};LIVE.bibita={};LIVE.offers=[];
     applyOffer(LIVE.menu, data["offer_menu_kebab"]);
     applyOffer(LIVE.bibita, data["offer_kebab_bibita"]);
+    Object.keys(data).forEach(function(key){
+      if(key!=="current_offer" && key.indexOf("offer_")!==0) return;
+      if(key==="offer_menu_kebab"||key==="offer_kebab_bibita") return;
+      var row=data[key];
+      if(!row.title || !/^(yes|true|1)$/i.test(row.active||"")) return;
+      LIVE.offers.push({title:row.title,desc:row.desc,price:parsePriceStr(row.price),itemId:(row.note||"").trim()});
+    });
     if(data["is_open"]){
       var v = (data["is_open"].price || "").trim();
       if(/^(0|no|false)$/i.test(v)) LIVE.isOpen = false;
@@ -2034,9 +2058,9 @@ function loadLiveControl(){
     var oldMenuPrice = menuItem ? menuItem.menuPrice : null;
     var oldPiadinaPrice = piadinaItem ? piadinaItem.menuPrice : null;
     var oldBibitaPrice = bibItem ? bibItem.price : null;
-    if(LIVE.menu.price != null && menuItem) menuItem.menuPrice = LIVE.menu.price;
-    if(LIVE.menu.price != null && piadinaItem) piadinaItem.menuPrice = LIVE.menu.price;
-    if(LIVE.bibita.price != null && bibItem) bibItem.price = LIVE.bibita.price;
+    if(menuItem) menuItem.menuPrice = LIVE.menu.price != null ? LIVE.menu.price : LIVE_DEFAULTS.menuPrice;
+    if(piadinaItem) piadinaItem.menuPrice = LIVE.menu.price != null ? LIVE.menu.price : LIVE_DEFAULTS.menuPrice;
+    if(bibItem) bibItem.price = LIVE.bibita.price != null ? LIVE.bibita.price : LIVE_DEFAULTS.bibitaPrice;
     if(LIVE.bibita.title && bibItem){ bibItem.nameIt = LIVE.bibita.title; bibItem.nameEn = LIVE.bibita.title; }
     if(LIVE.bibita.desc && bibItem){ bibItem.descIt = LIVE.bibita.desc; bibItem.descEn = LIVE.bibita.desc; }
     /* Lines already in the cart follow the live prices, so cart totals and the
@@ -2051,9 +2075,12 @@ function loadLiveControl(){
     applyLiveToDom();
     renderMenu();
     renderCart();
-  }).catch(function(){ /* Fallback: keep the built-in prices, offers and hours. */ });
+  }).catch(function(){ /* Keep last known state on network failure. */ }).then(function(){liveLoading=false;});
 }
 loadLiveControl();
+setInterval(loadLiveControl,15000);
+document.addEventListener("visibilitychange",function(){if(!document.hidden)loadLiveControl();});
+window.addEventListener("focus",loadLiveControl);
 
 applyLang();
 if(location.hash.indexOf("#item-") === 0) openItemDetail(location.hash.slice(6));
