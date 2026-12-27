@@ -306,19 +306,8 @@
   .demo-note{margin:16px 0 0;color:#ffd98a;font-weight:700;font-size:.9rem;line-height:1.5}
   @media(max-width:860px){.demo-grid{grid-template-columns:repeat(2,1fr)}}
   @media(max-width:520px){.demo-grid{grid-template-columns:1fr}}
-  /* Best Sellers true 3D multi-angle food orbit — separate front/side/back/top views.
      Cards without an angle set stay as clean still photos; nothing tilts. */
-  .bs-3d-hint{display:inline-flex;align-items:center;gap:7px;margin-top:10px;background:var(--ink);color:var(--bg);font-weight:800;font-size:.84rem;padding:8px 14px;border-radius:999px}
   .best-card .ph{cursor:pointer}
-  .best-card .ph.orbit{aspect-ratio:1/1;cursor:grab;touch-action:pan-y;background:#17100b}
-  .best-card .ph.orbit:active{cursor:grabbing}
-  .best-card .ph.orbit:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
-  .best-card .ph.orbit img.orbit-frame{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
-  .best-card .ph.orbit img.orbit-frame-b{opacity:0}
-  .best-card .ph.orbit .best-rank,.best-card .ph.orbit .best-star{z-index:4}
-  .orbit-badge{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);z-index:4;background:rgba(20,10,0,.88);color:#ffd98a;border:1px solid var(--gold);font-size:.74rem;font-weight:800;padding:6px 12px;border-radius:999px;white-space:nowrap;pointer-events:none;letter-spacing:.02em}
-  @media(max-width:540px){.best-card .ph.orbit{aspect-ratio:1/1}}
-  /* Item detail file — every dish opens its own page; dishes with a multi-angle set orbit through real angle views */
   .card .ph{cursor:pointer}
   .card h3{cursor:pointer}
   .best-card h3{cursor:pointer}
@@ -337,25 +326,6 @@
   .detail-top .d-cart{margin-left:auto;flex:none}
   .detail-in{max-width:1120px;margin:0 auto;padding:18px 16px calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   .detail-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:22px;align-items:start}
-  .d3d{position:relative;aspect-ratio:4/3;border-radius:24px;overflow:hidden;background:#17100b;border:2px solid var(--gold);box-shadow:var(--shadow);cursor:grab;touch-action:pan-y}
-  .d3d.is-orbit{aspect-ratio:1/1}
-  .d3d:active{cursor:grabbing}
-  .d3d:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-  .d3d img.d3d-frame{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none;user-select:none;-webkit-user-select:none;will-change:opacity,transform}
-  .d3d img#d3dFrameB,.d3d img#d3dFrameTop{opacity:0}
-  .d3d .d3d-turntable{position:absolute;left:50%;bottom:5.5%;z-index:3;width:72%;height:34px;transform:translateX(-50%);border:1.5px solid rgba(242,179,61,.55);border-radius:50%;background:radial-gradient(ellipse at center,transparent 52%,rgba(20,10,0,.28) 72%,transparent 76%);pointer-events:none;opacity:0;transition:opacity .25s}
-  .d3d.is-orbit .d3d-turntable{opacity:1}
-  .d3d .d3d-progress{position:absolute;left:18px;right:18px;bottom:0;z-index:5;height:5px;background:rgba(255,255,255,.18);pointer-events:none;opacity:0}
-  .d3d.is-orbit .d3d-progress{opacity:1}
-  .d3d .d3d-progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--red));border-radius:0 999px 999px 0}
-  .d3d .d3d-angle{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:4;background:rgba(20,10,0,.9);color:#ffd98a;border:1px solid var(--gold);font-size:.82rem;font-weight:800;padding:7px 14px;border-radius:999px;white-space:nowrap;pointer-events:none;box-shadow:0 8px 22px rgba(0,0,0,.35)}
-  .d3d .tag{z-index:4}
-  .d3d-hint{text-align:center;color:var(--muted);font-weight:700;font-size:.9rem;line-height:1.5;margin:12px 4px 0}
-  .d3d-views{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
-  .d3d-views button{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:10px 16px;font-weight:800;cursor:pointer;font-size:.9rem}
-  .d3d-views button.on{background:var(--red);border-color:var(--red);color:#fff}
-  .d3d-tools{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:8px}
-  .d3d-tools button{border:1.5px solid var(--gold-dark);background:var(--surface2);color:var(--ink);border-radius:999px;padding:10px 16px;font-weight:800;cursor:pointer;font-size:.9rem}
   .detail-info h2{font-family:"Bricolage Grotesque",sans-serif;font-size:clamp(1.7rem,4.5vw,2.4rem);line-height:1.05;margin:0 0 8px}
   .detail-price{font-family:"Bricolage Grotesque",sans-serif;font-size:2rem;font-weight:800;color:var(--red-dark);line-height:1.1}
   .detail-price small{font-family:"Manrope",sans-serif;font-size:.9rem;font-weight:700;color:var(--muted)}
@@ -384,7 +354,6 @@
   .d-rel b{display:block;font-size:.92rem;line-height:1.3}
   .d-rel span{color:var(--red-dark);font-weight:800;font-size:.9rem}
   @media(max-width:860px){.detail-grid{grid-template-columns:1fr;gap:16px}.d-related{grid-template-columns:repeat(2,1fr)}}
-  @media(max-width:520px){.d-facts{grid-template-columns:1fr 1fr}.d-related{grid-template-columns:1fr 1fr}.detail-top .d-cat{display:none}.d3d{aspect-ratio:4/3}.d3d.is-orbit{aspect-ratio:1/1}}
 
   /* Facilities: missed-call recovery, lunch pre-order, catering, loyalty, allergens */
 
@@ -680,6 +649,29 @@ section.cat .sub{margin-bottom:10px!important}
 details{padding:10px 14px!important;margin:8px 0!important}
 footer{padding:4px 16px 78px!important}
 @media(max-width:700px){.hero-cta .btn{min-height:48px!important}}
+</style><style id="simple-food-files">
+.hero-card{min-height:min(78vh,680px)}
+.hero-card video.bg{object-position:center}
+.hero-txt{min-height:min(78vh,680px)!important;justify-content:flex-end!important;background:linear-gradient(180deg,rgba(0,0,0,.08),rgba(0,0,0,.72))!important}
+.hero-txt h1{max-width:620px}
+.food-files{max-width:1120px;margin:18px auto 8px;padding:0 12px}
+.food-files h2{color:#f5e6c8;font-family:"Bricolage Grotesque",sans-serif;font-size:28px;margin:0 0 12px}
+.file-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.file-card{position:relative;border:2px solid #8a6428;border-radius:22px;overflow:hidden;background:#17100b;color:#fff;cursor:pointer;padding:0;text-align:left;min-height:300px}
+.file-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.file-card span{position:absolute;left:0;right:0;bottom:0;padding:42px 16px 16px;background:linear-gradient(transparent,rgba(0,0,0,.9));font-family:"Bricolage Grotesque",sans-serif;font-size:26px;font-weight:900}
+.file-card small{display:block;font-family:inherit;font-size:14px;color:#ffd98a;margin-top:4px}
+.file-card[aria-expanded="true"]{outline:3px solid #f2b33d;outline-offset:2px}
+#menuRoot{display:none;max-width:1120px;margin:0 auto;padding:0 12px 24px}
+#menuRoot.open{display:block}
+.detail-photo{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:24px;border:2px solid var(--gold)}
+@media(max-width:700px){.file-grid{grid-template-columns:1fr}.file-card{min-height:240px}.hero-card,.hero-txt{min-height:72vh!important}}
+.order-simple,.burgers{max-width:1120px;margin:18px auto;padding:0 12px}
+.order-simple h2,.burgers h2{color:#f5e6c8;font-family:"Bricolage Grotesque",sans-serif;font-size:28px;margin:0 0 12px}
+.order-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.order-row a{min-height:58px;display:flex;align-items:center;justify-content:center;border-radius:16px;font-weight:900;text-decoration:none;color:#1c0d00;background:#fff6e9}
+.order-row a:first-child{background:#25d366}.order-row a:nth-child(2){background:#ffc244}
+@media(max-width:700px){.order-row{grid-template-columns:1fr}}
 </style></head>
 <body>
 
@@ -710,55 +702,29 @@ footer{padding:4px 16px 78px!important}
 
 <div class="hero">
   <div class="hero-card">
-    <img class="bg" src="assets/food-piadina-kebab-menu-complete-v2.jpg" alt="Interno di Golden Kebab & Grill con il banco, lo spiedo del kebab e l'insegna luminosa" />
+    <video class="bg" src="assets/hero-loop.mp4" poster="assets/food-piadina-kebab-menu-complete-v2.jpg" autoplay muted loop playsinline preload="auto" aria-label="Kebab freshly cut and pizza in the oven"></video>
     
     <div class="hero-shade"></div>
     <div class="hero-txt">
       <img class="hero-logo" src="assets/logo.jpg" alt="Logo Golden Kebab &amp; Grill — Kebab, Grill, Pizza, Pasta" />
-      <span class="pill" data-i="pill">Ordina in 1 minuto — Ritiro su WhatsApp · Consegna su Glovo</span>
       <h1 data-i="h1">Il vero gusto del <em>Kebab</em>, appena fatto.</h1>
-      <p data-i="herop">Kebab allo spiedo, pizza e griglia — caldo, fresco, veloce.</p>
       <div class="hero-cta">
         <a class="btn btn-wa" href="#menu" data-i="ctaMenu">Vedi il menu</a>
         <button class="btn btn-glovo" id="heroGlovo" type="button"><span data-i="ctaGlovo">Ordina su Glovo</span><span class="ptag" data-ptag="glovo">da collegare</span></button>
         <button class="btn btn-ghost" id="heroWa" type="button"><span data-i="ctaWa">Ordina su WhatsApp</span><span class="ptag" data-ptag="wa">da collegare</span></button>
       </div>
-      <div class="hero-badges">
-        <span data-i="b1">100% Halal</span>
-        <span data-i="b2">Fresco ogni giorno</span>
-        <span data-i="b3">Caldo &amp; veloce</span>
-        <span data-i="b4">Ritiro WhatsApp · Consegna Glovo</span>
-        <span>📍 Via Gela 31, 00182 Roma</span>
-        <span data-i="b6">Aperto tutti i giorni · 07:30 – 23:59</span>
-      </div>
-      <div class="hero-cta" style="margin-top:12px">
-        <a class="btn btn-ghost" href="tel:+393508014520">📞 350 801 4520</a>
-        <a class="btn btn-ghost" href="https://www.instagram.com/goldenkebab_grill" target="_blank" rel="noopener">Instagram @Goldenkebab_grill</a>
-        <a class="btn" href="#offers" style="background:var(--gold);color:#221407" data-i="heroOffers">🎁 Offerte speciali — Iscriviti</a>
-      </div>
     </div>
   </div>
 </div>
-
-<div class="quick" aria-label="Quick order">
-  <a class="q-wa" href="#menu">💬 <span data-i="qWa">Ordina su WhatsApp — Ritiro</span></a>
-  <a class="q-glovo" href="https://glovo.go.link/open?link_type=store&store_id=560097&adjust_t=s321jkn" target="_blank" rel="noopener">🛵 <span data-i="qGlovo">Consegna con Glovo</span></a>
-  <a class="q-call" href="tel:+393508014520">📞 350 801 4520</a>
-</div>
-
-
-
 <section class="best" id="bestsellers" aria-label="Best sellers">
   <div class="best-head">
     <span class="best-kicker">★ <span data-i="bsBadge">I più venduti</span></span>
     <h2 data-i="bsTitle">Best Sellers — i 10 piatti più amati</h2>
-    <p data-i="bsSub">La Piadina Kebab Menù completa al N.1, poi le pizze, la bolognese, i burger e gli altri piatti più amati.</p>
-    <span class="bs-3d-hint" id="bs3dHint">⟳ 3D vero sui piatti con badge — trascina e il cibo gira: fronte, lati, retro e dall’alto</span>
   </div>
   <div class="best-grid">
     <article class="best-card" data-best-detail="n24">
       <div class="ph">
-        <img src="assets/orbit-piadina-kebab-menu-front.jpg" alt="Menù Piadina Kebab — piadina tostata avvolta in alluminio, piena di kebab a fette, insalata, pomodoro, cipolla rossa e salsa bianca su tagliere di legno, con patatine dorate davanti e una sola bibita in lattina da 330ml a lato, tutto ben visibile" loading="lazy" />
+        <img src="assets/food-piadina-kebab-menu-complete-v2.jpg" alt="Menù Piadina Kebab — piadina tostata avvolta in alluminio, piena di kebab a fette, insalata, pomodoro, cipolla rossa e salsa bianca su tagliere di legno, con patatine dorate davanti e una sola bibita in lattina da 330ml a lato, tutto ben visibile" loading="lazy" />
         <span class="best-rank">N.1</span>
         <span class="best-star" data-i="bsTag">★ BEST SELLER</span>
       </div>
@@ -792,7 +758,7 @@ footer{padding:4px 16px 78px!important}
     </article>
     <article class="best-card" data-best-detail="n98">
       <div class="ph">
-        <img src="assets/orbit-pizza-kebab-front.jpg" alt="Pizza Kebab — pizza intera con kebab a fette, mozzarella, pomodoro, cipolla rossa, pomodorini, salsa bianca e prezzemolo, appena sfornata" loading="lazy" />
+        <img src="assets/food-pizza-kebab-user-v1.jpg" alt="Pizza Kebab — pizza intera con kebab a fette, mozzarella, pomodoro, cipolla rossa, pomodorini, salsa bianca e prezzemolo, appena sfornata" loading="lazy" />
         <span class="best-rank">N.3</span>
         <span class="best-star" data-i="bsTag">★ BEST SELLER</span>
       </div>
@@ -826,7 +792,7 @@ footer{padding:4px 16px 78px!important}
     </article>
     <article class="best-card" data-best-detail="n1">
       <div class="ph">
-        <img src="assets/orbit-chicken-burger-front.jpg" alt="Chicken Burger — panino con petto di pollo, insalata, maionese e ketchup" loading="lazy" />
+        <img src="assets/food-chicken-burger-yummy-v3.jpg" alt="Chicken Burger — panino con petto di pollo, insalata, maionese e ketchup" loading="lazy" />
         <span class="best-rank">N.5</span>
         <span class="best-star" data-i="bsTag">★ BEST SELLER</span>
       </div>
@@ -928,307 +894,27 @@ footer{padding:4px 16px 78px!important}
   </div>
 </section>
 
-<div class="deal">
-  <div class="deal-in" id="dealMenuCard">
-    <video class="deal-bg" autoplay muted loop playsinline preload="metadata" poster="assets/deal-poster.jpg" aria-hidden="true"><source src="assets/deal-kebab-loop.mp4" type="video/mp4" /></video>
-    <div class="deal-shade" aria-hidden="true"></div>
-    <div class="deal-content">
-      <span class="deal-star">★ <span data-i="dealStar">Il nostro piatto principale</span></span>
-      <div class="price" id="dealMenuPrice">€9,50</div>
-      <p><strong data-i="dealT" id="dealMenuTitle">N.19 Menù Panino Kebab</strong> — <span data-i="dealD" id="dealMenuDesc">panino kebab + patatine e bibita 330ml. Solo panino €6,50.</span></p>
-    </div>
-    <button class="btn btn-ghost" id="dealDetail" type="button" data-i="detailBtn">Dettagli e foto ›</button>
-    <button class="btn" id="dealAdd" type="button" data-i="dealBtn">Aggiungi al carrello</button>
-  </div>
-  <div class="deal7" id="deal7Card">
-    <img src="assets/food-kebab-bibita-7.jpg" alt="Panino kebab con insalata e salse accanto a una sola bibita in lattina da 330ml — senza patatine" />
-    <div class="deal7-body">
-      <span class="deal7-badge" data-i="deal7Badge">Offerta</span>
-      <div class="price" id="deal7Price">€7,00</div>
-      <p><strong data-i="deal7T" id="deal7Title">Kebab + Bibita</strong> — <span data-i="deal7D" id="deal7Desc">panino kebab + bibita 330ml — senza patatine.</span></p>
-    </div>
-    <button class="btn btn-copy" id="deal7Detail" type="button" data-i="detailBtn" style="align-self:center;flex:none">Dettagli e foto ›</button>
-    <button class="btn deal7-btn" id="deal7Add" type="button" data-i="deal7Btn">Aggiungi al carrello</button>
-  </div>
+<section class="food-files" id="menu" aria-label="Food files">
+<h2>Menu</h2>
+<div class="file-grid">
+<button class="file-card" type="button" data-food-file="piadina" aria-expanded="false"><img src="assets/food-piadina-kebab-menu-complete-v2.jpg" alt="Piadina Kebab menu with fries and 330ml drink"><span>Piadina Kebab<small>Menu · tap to open</small></span></button>
+<button class="file-card" type="button" data-food-file="biriyani" aria-expanded="false"><img src="assets/food-biryani.jpg" alt="Chicken Biriyani"><span>Biriyani<small>Chicken · Beef · Mutton</small></span></button>
+<button class="file-card" type="button" data-food-file="pizza" aria-expanded="false"><img src="assets/pizza.jpg" alt="Pizza Margherita"><span>Pizza<small>All pizza varieties</small></span></button>
 </div>
-
-<div class="menu-note"><div class="menu-note-in"><strong>Menu completo</strong> — <span data-i="menuNote">dove vedi “Menù”, il prezzo include patatine + bibita 330ml.</span></div></div>
-
-<main class="wrap" id="menu">
-  <div class="steps">
-    <div class="step"><div class="num">1</div><b data-i="s1t">Scegli i piatti</b><p data-i="s1d">Aggiungi burger, kebab, pasta e grigliate al carrello. Tocca “Extra” per personalizzare il piatto.</p></div>
-    <div class="step"><div class="num">2</div><b data-i="s2t">Ritiro o consegna con Glovo</b><p data-i="s2d">Su WhatsApp ordini solo per il ritiro in negozio. Vuoi la consegna a casa? Ordina su Glovo.</p></div>
-    <div class="step"><div class="num">3</div><b data-i="s3t">Invia l'ordine — e sei registrato</b><p data-i="s3d">Un tocco e l'ordine completo per il ritiro arriva sul nostro WhatsApp Business. Con lo stesso invio ti registri una volta sola per le offerte su email e WhatsApp — nessun passaggio extra.</p></div>
-  </div>
-
-  <nav class="cats" aria-label="Menu categories">
-    <div class="cats-in" id="catNav"></div>
-  </nav>
-
-  <div class="searchrow">
-    <input type="search" id="search" data-i-ph="searchPh" placeholder="Cerca nel menu… es. kebab, pizza, falafel" aria-label="Search menu" />
-    <label class="toggle-veg"><input type="checkbox" id="vegOnly" /> <span data-i="vegOnly">Solo vegetariano</span></label>
-  </div>
-
-  <div id="menuRoot"></div>
-
-<div class="offers" id="offers">
-  <div class="offers-in">
-    <div>
-      <span class="offers-badge" data-i="offersBadge">Offerte speciali</span>
-      <h2 data-i="offersT">Registrati una volta — offerte su Email e WhatsApp</h2>
-      <p data-i="offersD">Registrati una volta sola — quando c'è un'offerta speciale, ti avvisiamo su email e WhatsApp.</p>
-      <p style="margin-top:10px;font-weight:700;color:var(--ink)" data-i="offersSmall">Una sola registrazione — niente spam, solo offerte.</p>
-    </div>
-    <form class="offers-form" id="offersForm" novalidate>
-      <input type="text" id="offerName" autocomplete="name" data-i-ph="offersNamePh" placeholder="Il tuo nome" />
-      <input type="tel" id="offerPhone" autocomplete="tel" inputmode="tel" required data-i-ph="offersPhonePh" placeholder="Il tuo numero WhatsApp — es. 333 123 4567" aria-label="Your WhatsApp number for special offers" />
-      <input type="email" id="offerEmail" autocomplete="email" inputmode="email" required data-i-ph="offersEmailPh" placeholder="La tua email — es. nome@email.com" aria-label="Your email for special offers" />
-      <button class="btn" type="submit" style="background:var(--red);color:#fff" data-i="offersBtn">Registrami — 1 tocco su WhatsApp →</button>
-      <div class="offers-ok" id="offersOk" role="status"></div>
-      <p class="offers-note" data-i="offersNote">Un tocco: si apre WhatsApp già compilato — premi Invia e sei registrato.</p>
-    </form>
-  </div>
-</div>
-
-
-  <section class="fac" id="servizi" aria-label="Services">
-    <div class="fac-head">
-      <span class="offers-badge" data-i="facBadge">Servizi utili</span>
-      <h2 data-i="facT">Pranzo, feste, fedeltà e allergeni — senza complicazioni</h2>
-      <p data-i="facD">Prenota il ritiro del pranzo, chiedi un preventivo per feste e catering, guarda la carta fedeltà e controlla i numeri degli allergeni. Tutto arriva al ristorante su WhatsApp.</p>
-    </div>
-    <div class="fac-grid">
-      <article class="fac-card" id="lunchCard">
-        <div class="fac-top"><span class="fac-ic">12:30</span><div>
-          <h3 data-i="lunchT">Pre-ordina il pranzo</h3>
-          <p class="fac-sub" data-i="lunchD">Per chi lavora: scegli l'orario di ritiro, scrivi cosa vuoi e lo trovi pronto al banco. Ritiro in negozio, conferma su WhatsApp.</p>
-          <span class="fac-status" data-i="stLive">Attivo qui</span>
-        </div></div>
-        <div class="slotrow" id="lunchSlots" role="group" aria-label="Lunch pickup time">
-          <button type="button" data-slot="11:30">11:30</button>
-          <button type="button" data-slot="12:00">12:00</button>
-          <button type="button" data-slot="12:30" class="on">12:30</button>
-          <button type="button" data-slot="13:00">13:00</button>
-          <button type="button" data-slot="13:30">13:30</button>
-          <button type="button" data-slot="14:00">14:00</button>
-        </div>
-        <form class="fac-form" id="lunchForm" novalidate>
-          <input type="text" id="lunchName" autocomplete="name" data-i-ph="lunchNamePh" placeholder="Il tuo nome" />
-          <textarea id="lunchDish" rows="2" data-i-ph="lunchDishPh" placeholder="Cosa vuoi? Es. Menù Piadina Kebab + bibita 330ml"></textarea>
-          <button class="btn btn-wa" type="submit" data-i="lunchBtn">Pre-ordina su WhatsApp →</button>
-          <div class="fac-msg" id="lunchMsg" role="status"></div>
-        </form>
-        <p class="fac-note" data-i="lunchNote">L'orario è la tua richiesta: il ristorante conferma su WhatsApp. Per la consegna a casa usa Glovo.</p>
-      </article>
-
-      <article class="fac-card" id="cateringCard">
-        <div class="fac-top"><span class="fac-ic gold">FESTA</span><div>
-          <h3 data-i="catT">Catering e feste — preventivo</h3>
-          <p class="fac-sub" data-i="catD">Compleanni, ufficio, famiglia: kebab, pizza, griglia e pack per gruppi. Invia i dettagli e ricevi il preventivo su WhatsApp.</p>
-          <span class="fac-status" data-i="stLive">Attivo qui</span>
-        </div></div>
-        <form class="fac-form" id="cateringForm" novalidate>
-          <div class="row2">
-            <div><label for="catPeople" data-i="catPeopleL">Quante persone?</label><input type="number" id="catPeople" min="2" max="500" inputmode="numeric" placeholder="20" /></div>
-            <div><label for="catDate" data-i="catDateL">Data</label><input type="date" id="catDate" /></div>
-          </div>
-          <input type="text" id="catName" autocomplete="name" data-i-ph="catNamePh" placeholder="Il tuo nome" />
-          <textarea id="catNotes" rows="2" data-i-ph="catNotesPh" placeholder="Cosa desideri? Es. 20 menù kebab con patatine e bibita 330ml, ritiro alle 19:00"></textarea>
-          <button class="btn" type="submit" style="background:var(--red);color:#fff" data-i="catBtn">Chiedi preventivo su WhatsApp →</button>
-          <div class="fac-msg" id="catMsg" role="status"></div>
-        </form>
-        <p class="fac-note" data-i="catNote">Nessun prezzo promesso qui: il preventivo lo conferma il ristorante in base a menu, quantità e orario.</p>
-      </article>
-
-      <article class="fac-card" id="loyaltyCard">
-        <div class="fac-top"><span class="fac-ic green">9+1</span><div>
-          <h3 data-i="loyT">Carta fedeltà — 9 timbri, il 10° è gratis</h3>
-          <p class="fac-sub" data-i="loyD">Un timbro a ogni kebab: al decimo, il kebab è gratis. Tocca i timbri per vedere l'anteprima di come si riempie la carta.</p>
-          <span class="fac-status demo" data-i="stDemo">Demo — attivazione con il proprietario</span>
-        </div></div>
-        <div class="stampgrid" id="stampGrid" role="group" aria-label="Loyalty stamp preview"></div>
-        <p class="fac-note" id="loyCount"></p>
-        <div class="fac-form">
-          <a class="btn btn-wa" id="loyWa" href="https://wa.me/393508014520?text=Ciao%20Golden%20Kebab%20%26%20Grill!%20Vorrei%20attivare%20la%20carta%20fedelt%C3%A0%209%2B1." target="_blank" rel="noopener" data-i="loyBtn">Chiedi la carta fedeltà su WhatsApp</a>
-        </div>
-        <p class="fac-note" data-i="loyNote">Anteprima dimostrativa: i timbri veri li valida il ristorante al banco quando la carta è attiva — qui non si accumulano timbri veri.</p>
-      </article>
-
-      <article class="fac-card" id="allergenCard">
-        <div class="fac-top"><span class="fac-ic gold">1–14</span><div>
-          <h3 data-i="algT">Allergeni — la legenda dei numeri</h3>
-          <p class="fac-sub" data-i="algD">Sotto ogni piatto trovi i numeri degli allergeni dal menu cartaceo del ristorante. Qui sotto, cosa significa ogni numero.</p>
-          <span class="fac-status" data-i="stLive">Attivo qui</span>
-        </div></div>
-        <div class="alggrid" id="algLegend"></div>
-        <p class="fac-note" data-i="algNote">Hai un'allergia? Scrivilo nelle note dell'ordine e chiedi conferma in negozio prima di ordinare (Reg. UE 1169/2011).</p>
-      </article>
-    </div>
-  </section>
-
-  <div class="panels">
-    <div class="panel">
-      <figure class="panel-hero" style="margin:0 0 12px">
-        <img src="assets/hero-golden-v30.jpg" alt="Piadina kebab Golden Kebab &amp; Grill con insalata fresca, salse, patatine e bibita 330ml" />
-        <figcaption class="ph-badge"><b>Golden Kebab &amp; Grill</b><span>Piadina Kebab Menù — Patatine + Bibita 330ml · €9,50</span></figcaption>
-      </figure>
-      <h3 data-i="aboutT">Golden Kebab &amp; Grill</h3>
-      <p data-i="aboutD">Kebab allo spiedo, pizza e griglia — fresco ogni giorno, ottimo gusto.</p>
-      <ul>
-        <li data-i="about1">Consegna a casa solo su Glovo</li>
-        <li data-i="about2">Ordini WhatsApp solo per il ritiro in negozio, senza commissioni</li>
-        <li data-i="about3">Paghi come preferisci: contanti o carta in negozio</li>
-      </ul>
-      <h3 style="margin-top:20px">Contatti &amp; Dove siamo</h3>
-      <div class="contact-list">
-        <a class="contact-row" href="https://www.google.com/maps/search/?api=1&amp;query=Via+Gela+31+00182+Roma" target="_blank" rel="noopener"><span class="ic">📍</span><span><small>Indirizzo / Address</small><b>Via Gela 31, 00182 Roma</b></span></a>
-        <a class="contact-row" href="https://wa.me/393508014520" target="_blank" rel="noopener"><span class="ic">💬</span><span><small>Telefono &amp; WhatsApp</small><b>350 801 4520</b></span></a>
-        <a class="contact-row" href="https://www.instagram.com/goldenkebab_grill" target="_blank" rel="noopener"><span class="ic">◎</span><span><small>Instagram</small><b>@Goldenkebab_grill</b></span></a>
-        <a class="contact-row" href="mailto:saharaspices45@gmail.com"><span class="ic">✉</span><span><small>Email</small><b>saharaspices45@gmail.com</b></span></a>
-      </div>
-      <h3 style="margin-top:18px" data-i="hoursT">Orari di apertura</h3>
-      <table class="hours">
-        <tr><td data-i="d1">Tutti i giorni</td><td id="hoursCell">07:30 – 23:59</td></tr>
-      </table>
-      <p class="note" data-i="hoursNote">Aperti tutti i giorni, dalle 07:30 alle 23:59 — colazione, pranzo e cena.</p>
-    </div>
-
-    <div class="panel setup">
-      <div>
-        <img src="assets/logo.jpg" alt="Logo ufficiale Golden Kebab &amp; Grill — spiedo dorato con fiamma, Kebab · Grill · Pizza · Pasta" style="width:100%;max-width:360px;border-radius:14px;background:#000" />
-        <h3 style="margin:12px 0 4px">Il nostro logo</h3>
-        <p style="margin:0">Il logo ufficiale del ristorante: spiedo dorato e fiamma — Kebab · Grill · Pizza · Pasta.</p>
-      </div>
-      <h3 style="margin-top:22px" data-i="setupT">Ordina come preferisci</h3>
-      <p data-i="setupD">Ritiro su WhatsApp · Consegna a casa su Glovo.</p>
-      <div class="contact-grid">
-        <a class="btn btn-wa" href="https://wa.me/393508014520" target="_blank" rel="noopener">WhatsApp · 350 801 4520</a>
-        <button class="btn" style="background:var(--glovo);color:#111" id="panelGlovo" type="button">Ordina su Glovo</button>
-        <a class="btn btn-copy" href="tel:+393508014520">Chiama il ristorante</a>
-        <a class="btn btn-copy" href="mailto:saharaspices45@gmail.com">saharaspices45@gmail.com</a>
-      </div>
-    </div>
-  </div>
-
-  <section class="feedback" id="feedback" aria-label="Feedback">
-    <div class="feedback-in">
-      <span class="offers-badge" data-i="fbBadge">Feedback</span>
-      <h2 data-i="fbT">Ti è piaciuto? Lascia una valutazione ⭐</h2>
-      <p data-i="fbD">30 secondi, senza account — il tuo feedback arriva diretto al ristorante su WhatsApp.</p>
-      <div class="fb-stars" id="fbStars" role="radiogroup" aria-label="Rating 1 to 5 stars">
-        <button type="button" data-star="1" aria-label="1 star">★</button>
-        <button type="button" data-star="2" aria-label="2 stars">★</button>
-        <button type="button" data-star="3" aria-label="3 stars">★</button>
-        <button type="button" data-star="4" aria-label="4 stars">★</button>
-        <button type="button" data-star="5" aria-label="5 stars">★</button>
-      </div>
-      <div class="fb-rating-label" id="fbRatingLabel"></div>
-      <div class="fb-tags-label" data-i="fbTagsT">Cosa ti è piaciuto di più?</div>
-      <div class="fb-tags" id="fbTags">
-        <button type="button" data-tag="food" data-i="fbTagFood">🍽️ Cibo</button>
-        <button type="button" data-tag="service" data-i="fbTagService">🤝 Servizio</button>
-        <button type="button" data-tag="speed" data-i="fbTagSpeed">⚡ Velocità</button>
-        <button type="button" data-tag="price" data-i="fbTagPrice">💰 Prezzo</button>
-      </div>
-      <div class="fb-fields">
-        <textarea id="fbComment" rows="2" data-i-ph="fbCommentPh" placeholder="Un commento veloce (facoltativo) — es. kebab buonissimo!"></textarea>
-        <input type="text" id="fbName" autocomplete="name" data-i-ph="fbNamePh" placeholder="Il tuo nome (facoltativo)" />
-      </div>
-      <button class="btn btn-wa fb-send" id="fbSend" type="button" data-i="fbSend">Invia feedback privato su WhatsApp →</button>
-      <a class="btn fb-google" id="fbGoogle" href="https://www.google.com/maps/search/?api=1&amp;query=Golden+Kebab+%26+Grill+Via+Gela+31+00182+Roma" target="_blank" rel="noopener" data-i="fbGoogle">Lascia una recensione vera su Google →</a>
-      <p class="fb-funnel-note" id="fbFunnelNote"></p>
-      <div class="fb-ok" id="fbOk" role="status"></div>
-      <p class="offers-note" style="margin-top:10px" data-i="fbNote">Un tocco: WhatsApp si apre già compilato — premi Invia e fatto.</p>
-    </div>
-  </section>
-  <section class="demo" id="demo" aria-label="For restaurants">
-    <div class="demo-in">
-      <span class="offers-badge" data-i="demoBadge">Per i ristoranti</span>
-      <h2 data-i="demoT">Un menu digitale che vende — pronto da mostrare</h2>
-      <p data-i="demoD">Questa è la demo dal vivo con tutte le facilities: menu digitale completo, best seller con vista 3D vera, ritiro WhatsApp, consegna Glovo, telefono occupato recuperato, recensioni, allergeni, pranzo pre-ordinato, catering, carta fedeltà e controllo del proprietario.</p>
-      <div class="demo-grid">
-        <div class="demo-card"><span class="demo-ic">3D</span><b data-i="demo2T">Ogni piatto con scheda, vista 3D vera sui best seller pronti</b><p data-i="demo2D">Ogni articolo del menu si apre con un tocco: scheda completa con ingredienti, cosa include, allergeni e prezzo. Sui piatti con badge 3D il cibo gira davvero fronte, lati, retro e dall’alto; gli altri mostrano una foto pulita. Stato onesto: GLB 0 · sequenze 360° 0 · multi-angolo 4/154 pronti · solo foto 150 da completare.</p><span class="demo-status" data-i="stLive">Attivo qui</span></div>
-        <div class="demo-card"><span class="demo-ic">€</span><b data-i="demo3T">Controllo del proprietario</b><p data-i="demo3D">Offerte, prezzi, orari e apertura/chiusura si aggiornano dal pannello di controllo del proprietario e compaiono subito sul sito — senza toccare il codice.</p><span class="demo-status" data-i="stOwner">Attivo per Golden — attivazione con il proprietario per nuovi ristoranti</span></div>
-        <div class="demo-card"><span class="demo-ic">WA</span><b data-i="demo4T">Ordini e offerte diretti</b><p data-i="demo4D">Ritiro su WhatsApp senza commissioni, consegna su Glovo, e registrazione una tantum per inviare le offerte speciali su email e WhatsApp.</p><span class="demo-status" data-i="stLive">Attivo qui</span></div>
-        <div class="demo-card"><span class="demo-ic">★</span><b data-i="demo6T">Recensioni vere, problemi in privato</b><p data-i="demo6D">Chi è contento va alla recensione Google; chi non lo è scrive in privato su WhatsApp, così il proprietario rimedia. Nessuna recensione inventata, mai.</p><span class="demo-status" data-i="stLive">Attivo qui</span></div>
-        <div class="demo-card"><span class="demo-ic">1–14</span><b data-i="demo7T">Allergeni chiari su ogni piatto</b><p data-i="demo7D">I 14 allergeni UE in legenda con numeri sotto ogni piatto, presi dal menu del ristorante: il cliente allergico ordina sicuro, lo staff risponde in un attimo.</p><span class="demo-status" data-i="stLive">Attivo qui</span></div>
-        <div class="demo-card"><span class="demo-ic">APP</span><b data-i="demo8T">Menu Glovo / Deliveroo sistemato</b><p data-i="demo8D">Foto giuste con le quantità esatte, bibite 330ml, nomi e prezzi uguali al menu in negozio: niente ordini sbagliati, niente clienti delusi.</p><span class="demo-status" data-i="stService">Servizio su richiesta</span></div>
-        <div class="demo-card"><span class="demo-ic">12:30</span><b data-i="demo9T">Pre-ordine pranzo per uffici</b><p data-i="demo9D">Slot di ritiro 11:30–14:00: il cliente prenota, la cucina prepara in tempo, niente fila alla cassa nell'ora di punta.</p><span class="demo-status" data-i="stLive">Attivo qui</span></div>
-        <div class="demo-card"><span class="demo-ic">FESTA</span><b data-i="demo10T">Catering e feste con preventivo</b><p data-i="demo10D">Un modulo semplice — persone, data, desideri — arriva su WhatsApp già ordinato: preventivi veloci per gruppi, uffici e compleanni.</p><span class="demo-status" data-i="stLive">Attivo qui</span></div>
-        <div class="demo-card"><span class="demo-ic">9+1</span><b data-i="demo11T">Carta fedeltà digitale</b><p data-i="demo11D">Nove timbri e il decimo kebab è gratis: il cliente torna, e la carta vive sul telefono invece che persa nel portafoglio.</p><span class="demo-status" data-i="stDemo">Demo — attivazione con il proprietario</span></div>
-        <div class="demo-card"><span class="demo-ic">€/MESE</span><b data-i="demo12T">Controllo prezzi fornitori</b><p data-i="demo12D">Ogni mese, confronto dei prezzi degli ingredienti chiave: se un fornitore alza i prezzi, il proprietario lo sa subito e può rinegoziare.</p><span class="demo-status" data-i="stService">Servizio su richiesta</span></div>
-        <div class="demo-card"><span class="demo-ic">TEAM</span><b data-i="demo13T">Formazione staff in mini-guide</b><p data-i="demo13D">Schede brevi per chi è al banco: accoglienza, allergeni, proposta del menù, igiene e come chiedere una recensione con garbo.</p><span class="demo-status" data-i="stService">Servizio su richiesta</span></div>
-        <div class="demo-card"><span class="demo-ic">MAPS</span><b data-i="demo14T">Chiamata, Maps e orari sempre giusti</b><p data-i="demo14D">Telefono, WhatsApp, indirizzo con navigazione e orari di apertura in un tocco, uguali ovunque: sito e Google.</p><span class="demo-status" data-i="stLive">Attivo qui</span></div>
-        <div class="demo-card"><span class="demo-ic">OFF</span><b data-i="demo15T">Offerte ai clienti registrati</b><p data-i="demo15D">Registrazione una tantum durante l'ordine: quando c'è un'offerta speciale, email e WhatsApp riportano il cliente in negozio.</p><span class="demo-status" data-i="stLive">Attivo qui</span></div>
-      </div>
-      <div class="demo-details">
-        <details>
-          <summary data-i="staffT">Mini-formazione staff — esempio</summary>
-          <ul>
-            <li data-i="staff1">Accogli in 5 secondi: saluto, sorriso, “ritiro o mangi qui?”</li>
-            <li data-i="staff2">Allergie: chiedi sempre, mostra la legenda 1–14, conferma in cucina.</li>
-            <li data-i="staff3">Proponi il menù completo: piatto + patatine + bibita 330ml, con il prezzo chiaro.</li>
-            <li data-i="staff4">Igiene visibile: guanti neri, banco pulito, kebab avvolto caldo.</li>
-            <li data-i="staff5">A fine pasto: “Se ti è piaciuto, una recensione su Google ci aiuta tantissimo.”</li>
-          </ul>
-        </details>
-        <details>
-          <summary data-i="suppT">Controllo fornitori — come funziona</summary>
-          <ul>
-            <li data-i="supp1">Lista ingredienti chiave del proprietario: carne, pane, patatine, bibite 330ml, formaggi, verdure.</li>
-            <li data-i="supp2">Ogni mese: prezzo attuale, prezzo precedente, differenza in euro e in percentuale.</li>
-            <li data-i="supp3">Avviso solo se un prezzo sale oltre la soglia scelta dal proprietario.</li>
-            <li data-i="supp4">Nessun prezzo inventato: i numeri arrivano dalle fatture e dai preventivi veri.</li>
-          </ul>
-        </details>
-        <details>
-          <summary data-i="delivT">Riparazione menu delivery — checklist</summary>
-          <ul>
-            <li data-i="deliv1">Ogni foto mostra esattamente ciò che arriva: quantità giuste, bibita 330ml nei menù.</li>
-            <li data-i="deliv2">Nomi, descrizioni e prezzi uguali al menu in negozio, aggiornati insieme.</li>
-            <li data-i="deliv3">Best seller in alto, offerte chiare, allergeni indicati.</li>
-            <li data-i="deliv4">Controllo finale piatto per piatto prima della pubblicazione su Glovo o Deliveroo.</li>
-          </ul>
-        </details>
-      </div>
-      <div class="demo-cta">
-        <a class="btn btn-wa" id="demoCtaWa" href="https://wa.me/393508014520?text=Ciao!%20Ho%20visto%20la%20demo%20Golden%20Kebab%20%26%20Grill%20e%20vorrei%20un%20menu%20digitale%20cos%C3%AC%20per%20il%20mio%20ristorante." target="_blank" rel="noopener" data-i="demoCta">Vuoi questo sistema per il tuo ristorante? Scrivici su WhatsApp</a>
-        <a class="btn btn-ghost" href="#servizi" data-i="demoTry">Prova i servizi qui sopra ↑</a>
-      </div>
-      <p class="demo-note" data-i="demoNote">Vuoi un menu così per il tuo ristorante? Provalo qui sopra: ruota un best seller, aggiungilo al carrello e guarda come arriva l'ordine.</p>
-    </div>
-  </section>
-
-<section class="lux-sec" id="story"><div class="ember-kicker">Our Story · Experience</div>
-<h2>Fire, craft, hospitality.</h2>
-<p>Golden Kebab &amp; Grill brings grill culture to Rome: meat sliced from the spit, bread toasted to order, fresh vegetables, sauces made for balance — heat, smoke, freshness in every bite. Dine in, take away, order pickup on WhatsApp, or get it delivered with Glovo.</p>
-<div class="lux-cards">
- <div class="lux-card"><h3>Signature Collection</h3><p>Best sellers first: piadina kebab menu, pizza kebab, burgers, biryani and pasta — real photos, real prices.</p><a href="#bestsellers">See best sellers →</a></div>
- <div class="lux-card"><h3>Order in 2 taps</h3><p>Choose, customise spice, vegetables and sauces, add to cart, send on WhatsApp for pickup. No fake checkout, no account.</p><a href="#menu">Start order →</a></div>
- <div class="lux-card"><h3>Visit us</h3><p>Via Gela 31, 00182 Roma · Open daily 07:30–23:59 · 100% Halal.</p><a href="https://www.google.com/maps/search/?api=1&amp;query=Golden+Kebab+%26+Grill+Via+Gela+31+Roma" target="_blank" rel="noopener">Open in Maps →</a></div>
-</div></section>
-<section class="lux-sec" id="gallery"><div class="ember-kicker">Gallery</div><h2>From the grill.</h2>
-<div class="lux-gallery">
-<img src="assets/food-piadina-kebab-menu-complete-v2.jpg" alt="Menù Piadina Kebab" loading="lazy">
-<img src="assets/food-pizza-kebab-user-v1.jpg" alt="Pizza Kebab" loading="lazy">
-<img src="assets/food-beef-burger-yummy-v3.jpg" alt="Beef Burger" loading="lazy">
-<img src="assets/food-biryani.jpg" alt="Biryani" loading="lazy">
-</div></section>
-<section class="lux-sec" id="reserve"><div class="ember-kicker">Reservations</div><h2>Reserve a table — request.</h2>
-<p>Online reservation confirmation is not active yet, so we never fake a booking. Send a WhatsApp request with date, time and guests; the restaurant confirms personally.</p>
-<div class="ember-ctas"><a class="cta-fire" href="https://wa.me/393508014520?text=Ciao%20Golden%20Kebab%20%26%20Grill%2C%20vorrei%20prenotare%20un%20tavolo.%20Data%3A%20%20Ora%3A%20%20Persone%3A%20" target="_blank" rel="noopener">Send reservation request</a></div></section>
-<section class="lux-sec" id="support"><div class="ember-kicker">Customer Support</div><h2>Help, clearly.</h2>
-<details><summary>How do I order pickup?</summary><p>Add dishes to the cart, tap WhatsApp order, send the message. Pay at pickup as agreed with the restaurant.</p></details>
-<details><summary>Delivery?</summary><p>Delivery is through Glovo. Tap Glovo in the menu or footer to see live availability and fees there.</p></details>
-<details><summary>Allergens?</summary><p>Menu allergen notes are shown where verified. For allergies, always confirm with the restaurant on WhatsApp before ordering.</p></details>
-<details><summary>Contact</summary><p>WhatsApp / phone: <a href="https://wa.me/393508014520" style="color:var(--bronze)">350 801 4520</a> · Via Gela 31, 00182 Roma · Open daily 07:30–23:59.</p></details>
 </section>
-<nav class="sticky-order" aria-label="Quick order">
-<a href="#menu">Menu</a><a href="https://wa.me/393508014520?text=Ciao%20Golden%20Kebab%20%26%20Grill%2C%20vorrei%20ordinare%20per%20ritiro." target="_blank" rel="noopener">WhatsApp</a><a href="https://glovo.go.link/open?link_type=store&amp;store_id=560097&amp;adjust_t=s321jkn" target="_blank" rel="noopener">Glovo</a>
-</nav>
-</main>
-
+<div id="menuRoot" aria-live="polite"></div>
+<section class="order-simple" aria-label="Order">
+<h2>Ordina</h2>
+<div class="order-row">
+<a href="https://wa.me/393508014520" target="_blank" rel="noopener">WhatsApp · Ritiro</a>
+<a href="https://glovo.go.link/open?link_type=store&store_id=560097&adjust_t=s321jkn" target="_blank" rel="noopener">Glovo · Consegna</a>
+<a href="tel:+393508014520">Chiama · 350 801 4520</a>
+</div>
+</section>
+<section class="burgers" id="burgers" aria-label="Burgers">
+<h2>Burgers</h2>
+<div class="grid" id="burgerRoot"></div>
+</section>
 <footer>
   <p style="display:flex;gap:10px;align-items:center"><img src="assets/logo.jpg" alt="" style="width:76px;height:50px;object-fit:cover;object-position:center 38%;border-radius:8px" /><span><strong>Golden Kebab &amp; Grill</strong> — <span data-i="foot1">Kebab · Pizza · Grill, Italia.</span></span></p>
   <p>📍 Via Gela 31, 00182 Roma &nbsp;·&nbsp; 📞 / WhatsApp <a href="https://wa.me/393508014520" target="_blank" rel="noopener" style="color:inherit;font-weight:700">350 801 4520</a> &nbsp;·&nbsp; Instagram <a href="https://www.instagram.com/goldenkebab_grill" target="_blank" rel="noopener" style="color:inherit;font-weight:700">@Goldenkebab_grill</a> &nbsp;·&nbsp; <a href="mailto:saharaspices45@gmail.com" style="color:inherit;font-weight:700">saharaspices45@gmail.com</a></p>
@@ -1316,29 +1002,7 @@ footer{padding:4px 16px 78px!important}
   <div class="detail-in">
     <div class="detail-grid">
       <div>
-        <div class="d3d" id="d3d" tabindex="0" role="slider" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="360" aria-valuenow="0">
-          <img class="d3d-frame" id="d3dFrameA" src="assets/logo.jpg" alt="" />
-          <img class="d3d-frame" id="d3dFrameB" src="assets/logo.jpg" alt="" aria-hidden="true" />
-          <img class="d3d-frame" id="d3dFrameTop" src="assets/logo.jpg" alt="" aria-hidden="true" />
-          <span class="d3d-turntable" aria-hidden="true"></span>
-          <span class="tag" id="d3dTag" hidden></span>
-          <span class="d3d-angle" id="d3dAngle"></span>
-          <span class="d3d-progress" aria-hidden="true"><i id="d3dProgress"></i></span>
-        </div>
-        <p class="d3d-hint" id="d3dHint"></p>
-        <div class="d3d-views" id="d3dViews" role="group" aria-label="True 3D food views">
-          <button type="button" data-view="left" data-i="viewLeft">‹ Lato sinistro</button>
-          <button type="button" data-view="front" data-i="viewFront">Fronte</button>
-          <button type="button" data-view="right" data-i="viewRight">Lato destro ›</button>
-          <button type="button" data-view="back" data-i="viewBack">Retro</button>
-          <button type="button" data-view="top" data-i="viewTop">Dall'alto</button>
-        </div>
-        <div class="d3d-tools">
-          <button type="button" id="d3dAuto" aria-pressed="true"></button>
-          <button type="button" id="d3dZoomOut" aria-label="Zoom out">− Zoom</button>
-          <button type="button" id="d3dZoomIn" aria-label="Zoom in">+ Zoom</button>
-          <button type="button" id="d3dReset" data-i="resetView">Vista frontale</button>
-        </div>
+        <img class="detail-photo" id="detailImg" src="assets/logo.jpg" alt="">
       </div>
       <div class="detail-info">
         <h2 id="detailTitle"></h2>
@@ -1415,26 +1079,6 @@ var MENU = [];
    back-left → back → back-right → right → front-right) plus a top view,
    created as one consistent set per dish. Only dishes listed here may be
    labelled 3D; every other dish shows a clean still photo. */
-var ORBIT_SLUGS = {
-  "n24":"piadina-kebab-menu",
-  "n1":"chicken-burger",
-  "n5":"beef-burger",
-  "n98":"pizza-kebab"
-};
-var ORBIT_ANGLE_FILES = ["front","front-left","left","back-left","back","back-right","right","front-right"];
-var ORBIT_ANGLE_KEYS = ["angleFront","angleFrontLeft","angleLeft","angleBackLeft","angleBack","angleBackRight","angleRight","angleFrontRight"];
-function orbitSet(id){
-  var slug = ORBIT_SLUGS[id];
-  if(!slug) return null;
-  return {
-    frames: ORBIT_ANGLE_FILES.map(function(a){ return "assets/orbit-" + slug + "-" + a + ".jpg"; }),
-    top: "assets/orbit-" + slug + "-top.jpg"
-  };
-}
-function preloadOrbit(id){
-  var set = orbitSet(id); if(!set) return;
-  set.frames.concat([set.top]).forEach(function(src){ if(window.__gkAsset) window.__gkAsset(src).catch(function(){}); });
-}
 function add(n, cat, price, menuPrice, img, veg, nameIt, nameEn, descIt, descEn, alg){
   MENU.push({id:"n"+n, n:n, cat:cat, price:price, menuPrice:menuPrice||null, img:img, veg:!!veg,
     nameIt:nameIt, nameEn:nameEn||nameIt, descIt:descIt, descEn:descEn||descIt, algIt:alg||"—", algEn:alg||"—"});
@@ -1677,62 +1321,50 @@ var PACK_LEGS = {
 };
 function findItem(id){ for(var i=0;i<MENU.length;i++) if(MENU[i].id===id) return MENU[i]; return null; }
 
-function renderNav(){
-  var nav = $("#catNav"); nav.innerHTML = "";
-  var bs = document.createElement("a"); bs.href = "#bestsellers";
-  bs.textContent = "★ " + (lang==="it" ? "Best Sellers" : "Best Sellers"); nav.appendChild(bs);
-  CATS.forEach(function(c){
-    var a = document.createElement("a"); a.href = "#cat-" + c.id;
-    a.textContent = lang==="it" ? c.it : c.en; nav.appendChild(a);
-  });
-}
+function renderNav(){}
 
+var FOOD_FILES={piadina:["n24","n19","n20","n23","n25","n26"],biriyani:["n39","n41","n38"],pizza:["n96","n98","n92","n93","n94","n95","n97","n99","n100","n101","n102","n103","n104","n105","n106","n107"]};
+var openFoodFile=null;
 function renderMenu(){
-  var q = ($("#search").value || "").toLowerCase();
-  var vegOnly = $("#vegOnly").checked;
-  var root = $("#menuRoot"); root.innerHTML = "";
-  CATS.forEach(function(c){
-    var items = MENU.filter(function(m){
-      if(m.cat !== c.id) return false;
-      if(vegOnly && !m.veg) return false;
-      if(q && ((m.n ? m.n + " " : "") + m.nameIt + " " + m.nameEn + " " + m.descIt + " " + m.descEn).toLowerCase().indexOf(q) === -1) return false;
-      return true;
-    });
-    if(!items.length) return;
-    var sec = document.createElement("section"); sec.className = "cat"; sec.id = "cat-" + c.id;
-    var h = document.createElement("h2"); h.textContent = lang==="it" ? c.it : c.en; sec.appendChild(h);
-    var sub = document.createElement("p"); sub.className = "sub"; sub.textContent = lang==="it" ? c.subIt : c.subEn; sec.appendChild(sub);
-    var grid = document.createElement("div"); grid.className = "grid";
-    items.forEach(function(m){
-      var card = document.createElement("article"); card.className = "card";
-      var tagHtml = "";
-      if(m.id === "n39" || m.id === "n96") tagHtml = '<span class="tag hot">★ ' + (lang==="it" ? "BEST SELLER" : "BEST SELLER") + '</span>';
-      else if(m.tag === "deal") tagHtml = '<span class="tag">MENÙ</span>';
-      else if(m.tag === "hot") tagHtml = '<span class="tag hot">' + (lang==="it" ? "PICCANTE" : "SPICY") + '</span>';
-      else if(m.tag === "top") tagHtml = '<span class="tag">' + (lang==="it" ? "IL PIÙ AMATO" : "MOST LOVED") + '</span>';
-      else if(m.veg) tagHtml = '<span class="tag veg">VEG</span>';
-      var packHtml = PACK_LEGS[m.id] ? '<span class="pack-badge">' + (lang==="it" ? PACK_LEGS[m.id].it : PACK_LEGS[m.id].en) + '</span>' : '';
-      card.innerHTML =
-        '<div class="ph" data-detail="' + m.id + '" title="' + t("detailBtn") + '"><img src="' + m.img + '" alt="' + itemName(m) + '" loading="lazy">' + tagHtml + packHtml + '<span class="detail-badge">' + (orbitSet(m.id) ? '⟳ 3D · ' : '') + (lang==="it" ? "Dettagli" : "Details") + ' ›</span></div>' +
-        '<div class="body"><h3 data-detail="' + m.id + '">' + (m.n ? '<span class="num-badge">' + m.n + '</span>' : '') + itemName(m) + '</h3><p class="desc">' + itemDesc(m) + '</p>' +
-        '<p class="alg">' + t("alg") + ' ' + itemAlg(m) + '</p>' +
-        (m.menuPrice ? '<span class="menu-price">' + (lang==="it" ? "Menù + patatine e bibita 330ml " : "Menu + chips & 330ml drink ") + eur(m.menuPrice) + '</span>' : '') +
-        '<button class="detail-btn" type="button" data-detailbtn="' + m.id + '">' + t("detailBtn") + '</button>' +
-        '<div class="foot"><span class="price">' + eur(m.price) + (m.was ? ' <s>' + eur(m.was) + '</s>' : '') + '</span>' +
-        '<button class="custom" type="button" data-custom="' + m.id + '">' + t("extraBtn") + '</button>' +
-        '<button class="add" type="button" data-add="' + m.id + '">+ ' + t("add") + '</button></div></div>';
-      grid.appendChild(card);
-    });
-    sec.appendChild(grid); root.appendChild(sec);
-  });
-  if(!root.children.length){
-    var none = document.createElement("div"); none.className = "empty"; none.textContent = t("noResults");
-    root.appendChild(none);
-  }
-  root.querySelectorAll("[data-add]").forEach(function(b){ b.addEventListener("click", function(){ addSimple(b.getAttribute("data-add")); }); });
-  root.querySelectorAll("[data-custom]").forEach(function(b){ b.addEventListener("click", function(){ openSheet(b.getAttribute("data-custom")); }); });
-  root.querySelectorAll("[data-detail]").forEach(function(el){ el.addEventListener("click", function(){ openItemDetail(el.getAttribute("data-detail"), null, el); }); });
-  root.querySelectorAll("[data-detailbtn]").forEach(function(b){ b.addEventListener("click", function(){ openItemDetail(b.getAttribute("data-detailbtn"), null, b); }); });
+  var root=$("#menuRoot"); if(!root)return; root.innerHTML="";
+  if(!openFoodFile){root.classList.remove("open");return;}
+  root.classList.add("open");
+  var grid=document.createElement("div");grid.className="grid";
+  FOOD_FILES[openFoodFile].forEach(function(id){var m=findItem(id);if(!m)return;
+    var card=document.createElement("article");card.className="card";
+    card.innerHTML='<div class="ph" data-detail="'+m.id+'"><img src="'+m.img+'" alt="'+itemName(m)+'" loading="lazy"><span class="detail-badge">'+(lang==="it"?"Dettagli":"Details")+' ›</span></div>'+
+    '<div class="body"><h3 data-detail="'+m.id+'">'+(m.n?'<span class="num-badge">'+m.n+'</span>':'')+itemName(m)+'</h3><p class="desc">'+itemDesc(m)+'</p>'+
+    (m.menuPrice?'<span class="menu-price">'+(lang==="it"?"Menù + patatine e bibita 330ml ":"Menu + chips & 330ml drink ")+eur(m.menuPrice)+'</span>':'')+
+    '<button class="detail-btn" type="button" data-detailbtn="'+m.id+'">'+t("detailBtn")+'</button>'+
+    '<div class="foot"><span class="price">'+eur(m.price)+'</span><button class="custom" type="button" data-custom="'+m.id+'">'+t("extraBtn")+'</button><button class="add" type="button" data-add="'+m.id+'">+ '+t("add")+'</button></div></div>';
+    grid.appendChild(card);});
+  root.appendChild(grid);
+  root.querySelectorAll("[data-add]").forEach(function(b){b.addEventListener("click",function(){addSimple(b.getAttribute("data-add"));});});
+  root.querySelectorAll("[data-custom]").forEach(function(b){b.addEventListener("click",function(){openSheet(b.getAttribute("data-custom"));});});
+  root.querySelectorAll("[data-detail]").forEach(function(el){el.addEventListener("click",function(){openItemDetail(el.getAttribute("data-detail"),null,el);});});
+  root.querySelectorAll("[data-detailbtn]").forEach(function(b){b.addEventListener("click",function(){openItemDetail(b.getAttribute("data-detailbtn"),null,b);});});
+}
+document.querySelectorAll("[data-food-file]").forEach(function(btn){btn.addEventListener("click",function(){
+  var key=btn.getAttribute("data-food-file");
+  openFoodFile=(openFoodFile===key?null:key);
+  document.querySelectorAll("[data-food-file]").forEach(function(b){b.setAttribute("aria-expanded",b.getAttribute("data-food-file")===openFoodFile?"true":"false");});
+  renderMenu();
+  if(openFoodFile)$("#menuRoot").scrollIntoView({behavior:"smooth",block:"start"});
+});});
+function renderBurgers(){
+  var root=$("#burgerRoot");if(!root)return;root.innerHTML="";
+  ["n1","n2","n3","n4","n5","n6","n7"].forEach(function(id){var m=findItem(id);if(!m)return;
+    var card=document.createElement("article");card.className="card";
+    card.innerHTML='<div class="ph" data-detail="'+m.id+'"><img src="'+m.img+'" alt="'+itemName(m)+'" loading="lazy"><span class="detail-badge">'+(lang==="it"?"Dettagli":"Details")+' ›</span></div>'+
+    '<div class="body"><h3 data-detail="'+m.id+'"><span class="num-badge">'+m.n+'</span>'+itemName(m)+'</h3><p class="desc">'+itemDesc(m)+'</p>'+
+    (m.menuPrice?'<span class="menu-price">'+(lang==="it"?"Menù + patatine e bibita 330ml ":"Menu + chips & 330ml drink ")+eur(m.menuPrice)+'</span>':'')+
+    '<button class="detail-btn" type="button" data-detailbtn="'+m.id+'">'+t("detailBtn")+'</button>'+
+    '<div class="foot"><span class="price">'+eur(m.price)+'</span><button class="custom" type="button" data-custom="'+m.id+'">'+t("extraBtn")+'</button><button class="add" type="button" data-add="'+m.id+'">+ '+t("add")+'</button></div></div>';
+    root.appendChild(card);});
+  root.querySelectorAll("[data-add]").forEach(function(b){b.addEventListener("click",function(){addSimple(b.getAttribute("data-add"));});});
+  root.querySelectorAll("[data-custom]").forEach(function(b){b.addEventListener("click",function(){openSheet(b.getAttribute("data-custom"));});});
+  root.querySelectorAll("[data-detail]").forEach(function(el){el.addEventListener("click",function(){openItemDetail(el.getAttribute("data-detail"),null,el);});});
+  root.querySelectorAll("[data-detailbtn]").forEach(function(b){b.addEventListener("click",function(){openItemDetail(b.getAttribute("data-detailbtn"),null,b);});});
 }
 
 function addLine(id, qty, unit, detail){
@@ -1852,7 +1484,6 @@ function updateSheetBtn(){
 function closeSheet(){ $("#sheet").classList.remove("open"); if(!$("#drawer").classList.contains("open")) $("#scrim").classList.remove("open"); }
 
 /* Item detail file — every menu item opens its own page with full details.
-   Dishes with a multi-angle set orbit through front/side/back/top views;
    the rest show a clean still photo, never labelled 3D. Each item also
    has its own link: #item-<id>. */
 var detailItem = null, detailQty = 1, detailImgSrc = "", detailOpener = null;
@@ -1867,138 +1498,7 @@ function detailList(m){
   if(list.length < 2) list = [m].concat(MENU.filter(function(x){ return x.cat==="kebab"; }));
   return list;
 }
-var d3d = { set:null, angle:0, targetAngle:0, elev:0, targetElev:0,
-            zoom:1, targetZoom:1, panX:0, panY:0, auto:true, dragging:false,
-            resumeAt:0, raf:0, lastTime:0, pointers:{}, pinchDist:0,
-            startX:0, startY:0, startAngle:0, startElev:0, startPanX:0, startPanY:0,
-            lastLabel:"", lastVal:null };
-function dClamp(v, lo, hi){ return Math.max(lo, Math.min(hi, v)); }
-function normAngle(a){ return ((a % 360) + 360) % 360; }
-function angleDelta(from, to){ return ((to - from + 540) % 360) - 180; }
-function smooth01(v){ v = dClamp(v, 0, 1); return v * v * (3 - 2 * v); }
-function setFrameSrc(img, src){ if(img.dataset.gksrc === src && img.getAttribute("src") && img.getAttribute("src").indexOf("assets/") !== 0) return; img.dataset.gksrc = src; if(img.getAttribute("src") !== src) img.src = src; }
-function d3dRender(){
-  var box = $("#d3d"), a = $("#d3dFrameA"), b = $("#d3dFrameB"), top = $("#d3dFrameTop");
-  if(!box || !a) return;
-  var transform = "translate(" + d3d.panX.toFixed(1) + "px," + d3d.panY.toFixed(1) + "px) scale(" + d3d.zoom.toFixed(3) + ")";
-  a.style.transform = transform; b.style.transform = transform; top.style.transform = transform;
-  var label, txt;
-  if(d3d.set){
-    var angle = normAngle(d3d.angle);
-    var pos = angle / 45;
-    var base = Math.floor(pos) % 8;
-    var frac = smooth01(pos - Math.floor(pos));
-    setFrameSrc(a, d3d.set.frames[base]);
-    setFrameSrc(b, d3d.set.frames[(base + 1) % 8]);
-    setFrameSrc(top, d3d.set.top);
-    b.style.opacity = frac.toFixed(3);
-    top.style.opacity = smooth01(d3d.elev).toFixed(3);
-    var nearest = Math.round(pos) % 8;
-    var isTop = d3d.elev > 0.55;
-    label = isTop ? t("angleTop") : t(ORBIT_ANGLE_KEYS[nearest]);
-    var deg = Math.round(angle) % 360;
-    txt = "⟳ 3D · " + label + (isTop ? "" : " · " + deg + "°");
-    $("#d3dProgress").style.width = (angle / 360 * 100).toFixed(1) + "%";
-    var v = deg;
-    if(v !== d3d.lastVal){ d3d.lastVal = v; box.setAttribute("aria-valuenow", String(v)); }
-    var active = d3d.elev > 0.55 ? "top" : (nearest === 0 ? "front" : nearest === 2 ? "left" : nearest === 4 ? "back" : nearest === 6 ? "right" : "");
-    document.querySelectorAll("[data-view]").forEach(function(btn){
-      btn.classList.toggle("on", btn.getAttribute("data-view") === active);
-    });
-  } else {
-    b.style.opacity = "0"; top.style.opacity = "0";
-    txt = t("photoBadge");
-    $("#d3dProgress").style.width = "0%";
-  }
-  if(txt !== d3d.lastLabel){ d3d.lastLabel = txt; $("#d3dAngle").textContent = txt; }
-}
-function d3dLoop(now){
-  if(!detailItem) return;
-  var dt = d3d.lastTime ? Math.min(80, now - d3d.lastTime) : 16;
-  d3d.lastTime = now;
-  if(d3d.set && d3d.auto && !d3d.dragging && now > d3d.resumeAt){
-    d3d.angle += dt * 0.018;
-    d3d.targetAngle = d3d.angle;
-    if(d3d.targetElev > 0) d3d.targetElev = 0;
-  } else if(!d3d.dragging){
-    d3d.angle += angleDelta(d3d.angle, d3d.targetAngle) * (1 - Math.exp(-dt / 150));
-  }
-  var ease = 1 - Math.exp(-dt / 130);
-  d3d.elev += (d3d.targetElev - d3d.elev) * ease;
-  d3d.zoom += (d3d.targetZoom - d3d.zoom) * ease;
-  if(d3d.zoom <= 1.01){ d3d.panX = 0; d3d.panY = 0; }
-  d3dRender();
-  d3d.raf = requestAnimationFrame(d3dLoop);
-}
-function d3dSetAuto(on){
-  d3d.auto = !!on;
-  var btn = $("#d3dAuto");
-  btn.setAttribute("aria-pressed", d3d.auto ? "true" : "false");
-  btn.textContent = d3d.auto ? t("autoOn") : t("autoOff");
-}
-function d3dResetView(){
-  d3d.targetAngle = d3d.angle + angleDelta(d3d.angle, 0);
-  d3d.targetElev = 0; d3d.targetZoom = 1; d3d.panX = 0; d3d.panY = 0;
-  d3d.resumeAt = performance.now() + 3500;
-}
-function d3dGoView(name){
-  if(!d3d.set) return;
-  d3dSetAuto(false);
-  if(name === "top"){ d3d.targetElev = 1; return; }
-  var target = { front:0, left:90, back:180, right:270 }[name];
-  if(target === undefined) return;
-  d3d.targetElev = 0;
-  d3d.targetAngle = d3d.angle + angleDelta(d3d.angle, target);
-}
-function setupDetailViewer(m, imgSrc){
-  var box = $("#d3d"), a = $("#d3dFrameA"), b = $("#d3dFrameB"), top = $("#d3dFrameTop");
-  var it = lang === "it";
-  d3d.set = orbitSet(m.id);
-  d3d.angle = 0; d3d.targetAngle = 0; d3d.elev = 0; d3d.targetElev = 0;
-  d3d.zoom = 1; d3d.targetZoom = 1; d3d.panX = 0; d3d.panY = 0;
-  d3d.dragging = false; d3d.pointers = {}; d3d.pinchDist = 0;
-  d3d.resumeAt = performance.now() + 900; d3d.lastTime = 0;
-  d3d.lastLabel = ""; d3d.lastVal = null;
-  box.classList.toggle("is-orbit", !!d3d.set);
-  $("#d3dViews").style.display = d3d.set ? "" : "none";
-  $("#d3dAuto").style.display = d3d.set ? "" : "none";
-  $("#d3dHint").textContent = d3d.set ? t("detailHint") : t("photoHint");
-  a.alt = itemName(m) + " — " + itemDesc(m);
-  if(d3d.set){
-    preloadOrbit(m.id);
-    setFrameSrc(a, d3d.set.frames[0]);
-    setFrameSrc(b, d3d.set.frames[1]);
-    setFrameSrc(top, d3d.set.top);
-    box.setAttribute("role", "slider");
-    box.setAttribute("aria-valuemin", "0");
-    box.setAttribute("aria-valuemax", "360");
-    box.setAttribute("aria-valuenow", "0");
-    box.setAttribute("aria-label", itemName(m) + (it
-      ? " — vista 3D vera: trascina a sinistra o destra e il cibo gira fronte, lati e retro; trascina in alto o usa Dall’alto per la vista dall’alto"
-      : " — true 3D view: drag left or right and the food turns front, sides and back; drag up or use From above for the top view"));
-  } else {
-    setFrameSrc(a, imgSrc || m.img);
-    b.style.opacity = "0"; top.style.opacity = "0";
-    box.setAttribute("role", "img");
-    box.removeAttribute("aria-valuemin");
-    box.removeAttribute("aria-valuemax");
-    box.removeAttribute("aria-valuenow");
-    box.setAttribute("aria-label", itemName(m) + (it ? " — foto del piatto" : " — dish photo"));
-  }
-  var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  d3dSetAuto(!!d3d.set && !reduced);
-  d3dRender();
-}
-/* Choices inside every item file — only from existing menu data: drink
-   flavours from the drinks list, add-a-drink prices from the drink items,
-   vegetables/sauces/spicy level as customer preferences (no extra charge). */
-var DRINK_FLAVOURS = [
-  {v:"coca", it:"Coca-Cola", en:"Coca-Cola"},
-  {v:"fanta", it:"Fanta", en:"Fanta"},
-  {v:"sprite", it:"Sprite", en:"Sprite"},
-  {v:"te-limone", it:"Tè freddo al limone", en:"Lemon iced tea"},
-  {v:"lemon-soda", it:"Lemon Soda", en:"Lemon Soda"}
-];
+function setupDetailViewer(m,imgSrc){var img=$("#detailImg");img.src=imgSrc||m.img;img.alt=itemName(m);}
 var ADD_DRINKS = [
   {v:"none", p:0, it:"Nessuna bibita", en:"No drink"},
   {v:"coca", p:2.00, it:"Coca-Cola 330ml", en:"Coca-Cola 330ml"},
@@ -2246,10 +1746,6 @@ function openItemDetail(id, imgSrc, opener){
     : '');
   $("#detailDesc").textContent = itemDesc(m);
   setupDetailViewer(m, detailImgSrc);
-  var tag = $("#d3dTag");
-  if(m.id==="n39" || m.id==="n96" || m.id==="n24"){ tag.hidden=false; tag.className="tag hot"; tag.textContent="★ BEST SELLER"; }
-  else if(m.veg){ tag.hidden=false; tag.className="tag veg"; tag.textContent="VEG"; }
-  else tag.hidden = true;
   /* Facts */
   var facts = [
     [it ? "Categoria" : "Category", catName(m)],
@@ -2422,8 +1918,6 @@ function openItemDetail(id, imgSrc, opener){
   box.hidden = false; box.classList.add("open");
   document.body.classList.add("detail-open");
   box.scrollTop = 0;
-    updateDetailBtn(); d3dRender();
-  if(!wasOpen){ cancelAnimationFrame(d3d.raf); d3d.raf = requestAnimationFrame(d3dLoop); }
   if(location.hash !== "#item-" + m.id){
     try{ history.pushState(null, "", "#item-" + m.id); }catch(e){ location.hash = "item-" + m.id; }
   }
@@ -2435,7 +1929,6 @@ function closeItemDetail(){
   box.classList.remove("open"); box.hidden = true;
   document.body.classList.remove("detail-open");
   detailItem = null;
-  cancelAnimationFrame(d3d.raf);
   if(location.hash.indexOf("#item-") === 0){
     try{ history.pushState(null, "", location.pathname + location.search); }catch(e){ location.hash = ""; }
   }
@@ -2468,106 +1961,6 @@ window.addEventListener("hashchange", function(){
     closeItemDetail();
   }
 });
-/* True 3D orbit controls: horizontal drag turns the food through its
-   angle views; vertical drag (mouse) or the Dall'alto button blends to
-   the top view. Photo-only dishes only zoom/pan — they never tilt. */
-(function(){
-  var box = $("#d3d");
-  box.addEventListener("pointerdown", function(e){
-    d3d.pointers[e.pointerId] = {x:e.clientX, y:e.clientY};
-    var ids = Object.keys(d3d.pointers);
-    if(ids.length === 1){
-      d3d.dragging = true;
-      d3d.startX = e.clientX; d3d.startY = e.clientY;
-      d3d.startAngle = d3d.angle; d3d.startElev = d3d.targetElev;
-      d3d.startPanX = d3d.panX; d3d.startPanY = d3d.panY;
-    } else if(ids.length === 2){
-      var a = d3d.pointers[ids[0]], b = d3d.pointers[ids[1]];
-      d3d.pinchDist = Math.hypot(a.x-b.x, a.y-b.y);
-      d3d.dragging = false;
-    }
-    try{ box.setPointerCapture(e.pointerId); }catch(err){}
-  });
-  box.addEventListener("pointermove", function(e){
-    if(!d3d.pointers[e.pointerId]) return;
-    d3d.pointers[e.pointerId] = {x:e.clientX, y:e.clientY};
-    var ids = Object.keys(d3d.pointers);
-    if(ids.length === 2){
-      var a = d3d.pointers[ids[0]], b = d3d.pointers[ids[1]];
-      var dist = Math.hypot(a.x-b.x, a.y-b.y);
-      if(d3d.pinchDist > 0) d3d.targetZoom = dClamp(d3d.targetZoom * (dist / d3d.pinchDist), 1, 2.2);
-      d3d.pinchDist = dist;
-      d3d.resumeAt = performance.now() + 3500;
-    } else if(d3d.dragging){
-      var dx = e.clientX - d3d.startX, dy = e.clientY - d3d.startY;
-      if(d3d.set){
-        d3d.angle = d3d.startAngle + dx * 0.45;
-        d3d.targetAngle = d3d.angle;
-        d3d.targetElev = (Math.abs(dy) > 26 && Math.abs(dy) > Math.abs(dx))
-          ? dClamp(d3d.startElev - dy / 170, 0, 1)
-          : d3d.startElev;
-        d3d.elev += (d3d.targetElev - d3d.elev) * 0.35;
-      } else if(d3d.targetZoom > 1.02){
-        var limit = 130 * (d3d.targetZoom - 1);
-        d3d.panX = dClamp(d3d.startPanX + dx, -limit, limit);
-        d3d.panY = dClamp(d3d.startPanY + dy, -limit, limit);
-      }
-      d3dRender();
-    }
-  });
-  function endPointer(e){
-    delete d3d.pointers[e.pointerId];
-    if(!Object.keys(d3d.pointers).length){
-      d3d.dragging = false; d3d.pinchDist = 0;
-      d3d.resumeAt = performance.now() + 3500;
-    }
-  }
-  box.addEventListener("pointerup", endPointer);
-  box.addEventListener("pointercancel", endPointer);
-  box.addEventListener("dblclick", d3dResetView);
-  box.addEventListener("keydown", function(e){
-    var used = true;
-    if(e.key === "ArrowLeft" && d3d.set){ d3dSetAuto(false); d3d.targetElev = 0; d3d.targetAngle -= 15; }
-    else if(e.key === "ArrowRight" && d3d.set){ d3dSetAuto(false); d3d.targetElev = 0; d3d.targetAngle += 15; }
-    else if(e.key === "ArrowUp" && d3d.set){ d3dSetAuto(false); d3d.targetElev = 1; }
-    else if(e.key === "ArrowDown" && d3d.set){ d3dSetAuto(false); d3d.targetElev = 0; }
-    else if(e.key === "+" || e.key === "=") d3d.targetZoom = dClamp(d3d.targetZoom + 0.25, 1, 2.2);
-    else if(e.key === "-" || e.key === "_") d3d.targetZoom = dClamp(d3d.targetZoom - 0.25, 1, 2.2);
-    else if(e.key === "0") d3dResetView();
-    else used = false;
-    if(used){ e.preventDefault(); d3d.resumeAt = performance.now() + 3500; }
-  });
-  document.querySelectorAll("[data-view]").forEach(function(btn){
-    btn.addEventListener("click", function(){ d3dGoView(btn.getAttribute("data-view")); });
-  });
-  $("#d3dAuto").addEventListener("click", function(){
-    d3dSetAuto(!d3d.auto);
-    d3d.resumeAt = performance.now() + 250;
-  });
-  $("#d3dZoomIn").addEventListener("click", function(){ d3d.targetZoom = dClamp(d3d.targetZoom + 0.25, 1, 2.2); d3d.resumeAt = performance.now() + 3500; });
-  $("#d3dZoomOut").addEventListener("click", function(){ d3d.targetZoom = dClamp(d3d.targetZoom - 0.25, 1, 2.2); d3d.resumeAt = performance.now() + 3500; });
-  $("#d3dReset").addEventListener("click", d3dResetView);
-})();
-/* Deal cards open their item file too (the Add buttons still just add) */
-(function(){
-  var deal = document.getElementById("dealMenuCard");
-  if(deal) deal.addEventListener("click", function(e){
-    if(e.target.closest("button")) return;
-    openItemDetail("n19", null, deal);
-  });
-  var deal7 = document.getElementById("deal7Card");
-  if(deal7) deal7.addEventListener("click", function(e){
-    if(e.target.closest("button")) return;
-    openItemDetail("deal-kebab-bibita", null, deal7);
-  });
-  var dd = document.getElementById("dealDetail");
-  if(dd) dd.addEventListener("click", function(){ openItemDetail("n19", null, dd); });
-  var d7 = document.getElementById("deal7Detail");
-  if(d7) d7.addEventListener("click", function(){ openItemDetail("deal-kebab-bibita", null, d7); });
-})();
-
-
-
 /* Drawer */
 function openDrawer(){ renderCart(); if(sessionReg){ var rn = document.getElementById("regDoneNote"); if(rn) rn.style.display = "block"; } $("#drawer").classList.add("open"); $("#scrim").classList.add("open"); }
 function closeDrawer(){ $("#drawer").classList.remove("open"); $("#scrim").classList.remove("open"); }
@@ -2641,7 +2034,7 @@ function applyLang(){
   $("#langEn").classList.toggle("on", lang === "en");
   // rebuild cart names in current language
   cart.forEach(function(l){ l.name = itemName(findItem(l.id)); });
-  renderNav(); renderMenu(); renderCart(); refreshTags();
+  renderNav(); renderMenu(); renderBurgers(); renderCart(); refreshTags();
   if(typeof refreshDetailLang === "function") refreshDetailLang();
   if(typeof updateFbLabel === "function") updateFbLabel();
   if(typeof applyLiveToDom === "function") applyLiveToDom();
@@ -2651,8 +2044,6 @@ function applyLang(){
 /* Events */
 $("#langIt").addEventListener("click", function(){ lang = "it"; applyLang(); });
 $("#langEn").addEventListener("click", function(){ lang = "en"; applyLang(); });
-$("#search").addEventListener("input", renderMenu);
-$("#vegOnly").addEventListener("change", renderMenu);
 $("#openCartTop").addEventListener("click", openDrawer);
 $("#openCartBar").addEventListener("click", openDrawer);
 $("#closeDrawer").addEventListener("click", closeDrawer);
@@ -2666,8 +2057,6 @@ $("#sheetAdd").addEventListener("click", function(){
   addLine(sheetItem.id, sheetQty, c.unit, c.detail);
   closeSheet(); openDrawer();
 });
-$("#dealAdd").addEventListener("click", function(){ var m=findItem("n19"); addLine("n19", 1, m.menuPrice, lang==="it" ? "Menù + patatine e bibita 330ml" : "Menu + chips & 330ml drink"); });
-$("#deal7Add").addEventListener("click", function(){ var m7=findItem("deal-kebab-bibita"); addLine("deal-kebab-bibita", 1, m7 ? m7.price : 7.00, lang==="it" ? "Panino kebab + bibita 330ml — senza patatine" : "Kebab sandwich + 330ml drink — no fries"); });
 /* Best Sellers — owner order: 1 Piadina Kebab Menù completo 9.50 (n24 menu price), 2 Pizza Margherita (n96), 3 Pizza Kebab e Cipolla (n98), 4 Spaghetti Bolognese (n76), then Chicken Burger (n1), Beef Burger (n5), Kebab con Bibita, Biryani (n39), Spaghetti al Pomodoro (n67), Spaghetti Aglio Olio (n71) */
 $("#bsMenuAdd").addEventListener("click", function(){ var m=findItem("n24"); addLine("n24", 1, m.menuPrice, lang==="it" ? "Menù + patatine e bibita 330ml" : "Menu + chips & 330ml drink"); });
 $("#bsMenuCustom").addEventListener("click", function(){ openSheet("n24"); });
@@ -2733,44 +2122,6 @@ function fallbackCopy(txt){
 }
 
 /* Special offers registration — one tap, no email app: the customer's name, WhatsApp number and email are sent to the restaurant on WhatsApp, so the restaurant keeps one customer list and can send offers both by email and by WhatsApp broadcast. The same registration also happens automatically inside checkout when ordering. */
-var offersForm = document.getElementById("offersForm");
-if(offersForm){
-  offersForm.addEventListener("submit", function(e){
-    e.preventDefault();
-    var emailEl = document.getElementById("offerEmail");
-    var phoneEl = document.getElementById("offerPhone");
-    var nameEl = document.getElementById("offerName");
-    var okEl = document.getElementById("offersOk");
-    var email = (emailEl.value || "").trim();
-    var phone = (phoneEl.value || "").trim();
-    var name = (nameEl.value || "").trim();
-    function showErr(msg, el){
-      okEl.textContent = msg;
-      okEl.classList.add("show");
-      okEl.style.background = "#fdecea"; okEl.style.color = "#8b1a12";
-      el.focus();
-    }
-    var validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
-    if(!validEmail){ showErr(t("offersErr"), emailEl); return; }
-    var phoneDigits = phone.replace(/[^0-9]/g, "");
-    if(phoneDigits.length < 6){ showErr(t("offersErrPhone"), phoneEl); return; }
-    okEl.style.background = ""; okEl.style.color = "";
-    okEl.textContent = t("offersOk");
-    okEl.classList.add("show");
-    var lines = lang === "it"
-      ? ["Ciao Golden Kebab & Grill!", "Registrami una volta per le offerte speciali — su email e WhatsApp.", "", "Email: " + email, "WhatsApp: " + phone, name ? "Nome: " + name : "", "", "Grazie!"]
-      : ["Hello Golden Kebab & Grill!", "Please register me once for special offers — by email and WhatsApp.", "", "Email: " + email, "WhatsApp: " + phone, name ? "Name: " + name : "", "", "Thank you!"];
-    var msg = lines.filter(Boolean).join("\n");
-    markRegistered(name, phone, email);
-    var num = (CONFIG.whatsapp || "393508014520").replace(/[^0-9]/g, "");
-    window.open("https://wa.me/" + num + "?text=" + encodeURIComponent(msg), "_blank");
-    toast(t("offersOk"));
-  });
-}
-
-/* Feedback — stars + quick tags + optional comment/name, sent to the restaurant on WhatsApp. No account, nothing stored. */
-var fbRating = 0;
-var fbTagsSel = {};
 function updateFbLabel(){
   var lab = document.getElementById("fbRatingLabel");
   if(!lab) return;
@@ -2804,7 +2155,7 @@ var drawerFbEl = document.getElementById("drawerFb");
 if(drawerFbEl){
   drawerFbEl.addEventListener("click", function(){
     closeDrawer();
-    document.getElementById("feedback").scrollIntoView({behavior:"smooth"});
+    
   });
 }
 var fbSendEl = document.getElementById("fbSend");
@@ -2959,325 +2310,11 @@ function loadLiveControl(){
 }
 loadLiveControl();
 
-/* Best Sellers true 3D orbit: cards whose multi-angle set matches the
-   card contents rotate through front/side/back views by drag or slowly
-   on their own. Other cards are clean still photos; a tap opens the
-   dish file (the Beef Burger card shows the menu, its 3D set is the
-   burger itself inside the file). No flat photo ever tilts. */
-(function(){
-  var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var BEST_ORBIT = { "n24":true, "n98":true, "n1":true };
-  var states = [];
-  function clamp(v, lo, hi){ return Math.max(lo, Math.min(hi, v)); }
-  function renderOrbit(st){
-    var angle = normAngle(st.angle);
-    var pos = angle / 45;
-    var base = Math.floor(pos) % 8;
-    setFrameSrc(st.img, st.set.frames[base]);
-    setFrameSrc(st.imgB, st.set.frames[(base + 1) % 8]);
-    st.imgB.style.opacity = smooth01(pos - Math.floor(pos)).toFixed(3);
-    var v = Math.round(angle);
-    if(v !== st.lastVal){ st.lastVal = v; st.ph.setAttribute("aria-valuenow", String(v)); }
-  }
-  document.querySelectorAll(".best-card .ph").forEach(function(ph, i){
-    var card = ph.closest(".best-card");
-    var id = card ? card.getAttribute("data-best-detail") : null;
-    var img = ph.querySelector("img");
-    if(!img || !id) return;
-    var isOrbit = !!BEST_ORBIT[id] && !!orbitSet(id);
-    var st = { ph:ph, card:card, id:id, img:img, imgB:null, badge:null,
-               set:isOrbit ? orbitSet(id) : null, angle:i * 35, dragging:false,
-               visible:false, resumeAt:0, startX:0, startY:0, startAngle:0,
-               downAt:0, moved:0, lastVal:null, preloaded:false };
-    if(isOrbit){
-      ph.classList.add("orbit");
-      ph.tabIndex = 0;
-      ph.setAttribute("role", "slider");
-      ph.setAttribute("aria-orientation", "horizontal");
-      ph.setAttribute("aria-valuemin", "0");
-      ph.setAttribute("aria-valuemax", "360");
-      ph.setAttribute("aria-valuenow", "0");
-      img.classList.add("orbit-frame");
-      img.draggable = false;
-      var imgB = img.cloneNode(false);
-      imgB.removeAttribute("loading");
-      imgB.alt = "";
-      imgB.setAttribute("aria-hidden", "true");
-      imgB.className = "orbit-frame orbit-frame-b";
-      ph.insertBefore(imgB, ph.querySelector(".best-rank"));
-      st.imgB = imgB;
-      var badge = document.createElement("span");
-      badge.className = "orbit-badge";
-      ph.appendChild(badge);
-      st.badge = badge;
-      renderOrbit(st);
-    } else if(id === "n5"){
-      var badge2 = document.createElement("span");
-      badge2.className = "orbit-badge";
-      ph.appendChild(badge2);
-      st.badge = badge2;
-    }
-    states.push(st);
-    ph.addEventListener("pointerdown", function(e){
-      st.dragging = true;
-      st.downAt = performance.now(); st.moved = 0;
-      st.startX = e.clientX; st.startY = e.clientY; st.startAngle = st.angle;
-      try{ ph.setPointerCapture(e.pointerId); }catch(err){}
-    });
-    ph.addEventListener("pointermove", function(e){
-      if(!st.dragging) return;
-      st.moved = Math.max(st.moved, Math.hypot(e.clientX - st.startX, e.clientY - st.startY));
-      if(st.set){
-        st.angle = st.startAngle + (e.clientX - st.startX) * 0.5;
-        renderOrbit(st);
-      }
-    });
-    function endDrag(e){
-      if(!st.dragging) return;
-      st.dragging = false;
-      st.resumeAt = performance.now() + 3000;
-      if(e && e.type === "pointerup" && st.moved < 9 && performance.now() - st.downAt < 600){
-        if(typeof openItemDetail === "function") openItemDetail(st.id, null, ph);
-      }
-    }
-    ph.addEventListener("pointerup", endDrag);
-    ph.addEventListener("pointercancel", endDrag);
-    ph.addEventListener("keydown", function(e){
-      if(!st.set) return;
-      if(e.key === "ArrowLeft" || e.key === "ArrowRight"){
-        e.preventDefault();
-        st.angle += e.key === "ArrowRight" ? 15 : -15;
-        st.resumeAt = performance.now() + 3000;
-        renderOrbit(st);
-      } else if(e.key === "Enter" || e.key === " "){
-        e.preventDefault();
-        if(typeof openItemDetail === "function") openItemDetail(st.id, null, ph);
-      }
-    });
-  });
-  if("IntersectionObserver" in window){
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(en){
-        states.forEach(function(st){
-          if(st.ph !== en.target) return;
-          st.visible = en.isIntersecting;
-          if(st.visible && st.set && !st.preloaded){ st.preloaded = true; preloadOrbit(st.id); }
-        });
-      });
-    }, { threshold: 0.15 });
-    states.forEach(function(st){ io.observe(st.ph); });
-  } else {
-    states.forEach(function(st){ st.visible = true; if(st.set) preloadOrbit(st.id); });
-  }
-  if(!reduced){
-    var last = performance.now();
-    (function loop(now){
-      var dt = Math.min(80, now - last); last = now;
-      states.forEach(function(st){
-        if(!st.set || !st.visible || st.dragging || now < st.resumeAt) return;
-        if(document.body.classList.contains("detail-open")) return;
-        st.angle += dt * 0.012;
-        renderOrbit(st);
-      });
-      requestAnimationFrame(loop);
-    })(last);
-  }
-  function updateOrbitLabels(){
-    var it = lang === "it";
-    var hint = document.getElementById("bs3dHint");
-    if(hint) hint.textContent = it
-      ? "⟳ 3D vero sui piatti con badge — trascina e il cibo gira: fronte, lati, retro e dall’alto"
-      : "⟳ True 3D on badged dishes — drag and the food turns: front, sides, back and top";
-    states.forEach(function(st){
-      var titleEl = st.card ? st.card.querySelector("h3") : null;
-      var title = titleEl ? titleEl.textContent.replace(/\s+/g, " ").trim() : "";
-      if(st.set){
-        if(st.badge) st.badge.textContent = it ? "⟳ 3D vero · trascina" : "⟳ True 3D · drag";
-        st.ph.setAttribute("aria-label", title + (it
-          ? " — vista 3D vera: trascina a sinistra o destra e il cibo gira fronte, lati e retro; tocca per aprire la scheda"
-          : " — true 3D view: drag left or right and the food turns front, sides and back; tap to open its file"));
-      } else {
-        if(st.badge) st.badge.textContent = it ? "⟳ 3D vero nella scheda" : "⟳ True 3D inside";
-        st.ph.setAttribute("aria-label", title + (it ? " — tocca per aprire la scheda del piatto" : " — tap to open this dish's file"));
-      }
-    });
-  }
-  updateOrbitLabels();
-  document.getElementById("langIt").addEventListener("click", updateOrbitLabels);
-  document.getElementById("langEn").addEventListener("click", updateOrbitLabels);
-})();
-
-
-/* Facilities — lunch pre-order, catering quote, loyalty preview, allergen legend.
-   Lunch/catering/loyalty requests go to the restaurant on WhatsApp (pickup only).
-   Loyalty stamps here are a labelled demo preview; real stamps are validated in store. */
-(function(){
-  var num = (CONFIG.whatsapp || "393508014520").replace(/[^0-9]/g, "");
-  function openWa(lines){ window.open("https://wa.me/" + num + "?text=" + encodeURIComponent(lines.join("\n")), "_blank"); }
-  function showMsg(id, text, isErr){
-    var el = document.getElementById(id); if(!el) return;
-    el.textContent = text; el.classList.add("show"); el.classList.toggle("err", !!isErr);
-  }
-  /* Lunch slots */
-  var lunchSlot = "12:30";
-  document.querySelectorAll("#lunchSlots button").forEach(function(b){
-    b.addEventListener("click", function(){
-      lunchSlot = b.getAttribute("data-slot");
-      document.querySelectorAll("#lunchSlots button").forEach(function(x){ x.classList.toggle("on", x === b); });
-    });
-  });
-  var lunchForm = document.getElementById("lunchForm");
-  if(lunchForm) lunchForm.addEventListener("submit", function(e){
-    e.preventDefault();
-    var dish = (document.getElementById("lunchDish").value || "").trim();
-    if(!dish){ showMsg("lunchMsg", t("lunchErr"), true); document.getElementById("lunchDish").focus(); return; }
-    var lines = [t("lunchMsg").replace("{slot}", lunchSlot), "", dish];
-    var nm = (document.getElementById("lunchName").value || "").trim();
-    if(nm) lines.push(t("nameL") + ": " + nm);
-    showMsg("lunchMsg", t("lunchOk"), false);
-    openWa(lines);
-  });
-  /* Catering quote */
-  var catForm = document.getElementById("cateringForm");
-  if(catForm) catForm.addEventListener("submit", function(e){
-    e.preventDefault();
-    var people = (document.getElementById("catPeople").value || "").trim();
-    var date = (document.getElementById("catDate").value || "").trim();
-    if(!people || !date){ showMsg("catMsg", t("catErr"), true); return; }
-    var peopleN = parseInt(people, 10);
-    var today = new Date(); today.setHours(0,0,0,0);
-    if(isNaN(peopleN) || peopleN < 2 || peopleN > 500 || new Date(date + "T00:00:00") < today){ showMsg("catMsg", t("catErr2"), true); return; }
-    var lines = [t("catMsg"), "", t("catPeople") + ": " + people, t("catDate") + ": " + date];
-    var nm = (document.getElementById("catName").value || "").trim();
-    if(nm) lines.push(t("nameL") + ": " + nm);
-    var wish = (document.getElementById("catNotes").value || "").trim();
-    if(wish) lines.push(t("catWish") + ": " + wish);
-    showMsg("catMsg", t("catOk"), false);
-    openWa(lines);
-  });
-  /* Loyalty demo preview — tap to fill, tap again to clear back to that point */
-  var stamps = 0;
-  var grid = document.getElementById("stampGrid");
-  function renderStamps(){
-    if(!grid) return;
-    grid.innerHTML = "";
-    for(var i = 1; i <= 10; i++){
-      (function(i){
-        var b = document.createElement("button");
-        b.type = "button";
-        b.className = "stamp" + (i === 10 ? " free" : "") + (i <= stamps ? " on" : "");
-        b.textContent = i === 10 ? t("loyFree") : String(i);
-        b.setAttribute("aria-label", (lang === "it" ? "Timbro anteprima " : "Preview stamp ") + i);
-        b.addEventListener("click", function(){ stamps = (stamps === i) ? i - 1 : i; renderStamps(); });
-        grid.appendChild(b);
-      })(i);
-    }
-    var c = document.getElementById("loyCount");
-    if(c) c.textContent = stamps >= 9 ? t("loyFull")
-      : stamps === 0 ? t("loyCount0")
-      : t("loyCount").replace("{n}", Math.min(stamps, 9)).replace("{left}", 9 - Math.min(stamps, 9));
-  }
-  /* Allergen legend — names from the restaurant printed menu list in the footer */
-  var ALG = {
-    it:["Glutine","Crostacei","Uova","Pesce","Arachidi","Soia","Latte","Frutta a guscio","Sedano","Senape","Sesamo","Anidride solforosa","Lupini","Molluschi"],
-    en:["Gluten","Crustaceans","Eggs","Fish","Peanuts","Soy","Milk","Nuts","Celery","Mustard","Sesame","Sulphur dioxide","Lupin","Molluscs"]
-  };
-  function renderAlg(){
-    var box = document.getElementById("algLegend"); if(!box) return;
-    box.innerHTML = ALG[lang].map(function(name, i){
-      return '<div class="alg-item"><span class="alg-num">' + (i + 1) + '</span><span>' + name + '</span></div>';
-    }).join("");
-  }
-  function renderFac(){ renderStamps(); renderAlg(); }
-  renderFac();
-  document.getElementById("langIt").addEventListener("click", renderFac);
-  document.getElementById("langEn").addEventListener("click", renderFac);
-})();
-
 applyLang();
 if(location.hash.indexOf("#item-") === 0) openItemDetail(location.hash.slice(6));
-
-/* Cinematic 3D scroll: hero -> exploded layers -> grill sear -> inside piadina -> build your own */
-(function(){
-  var sec = document.getElementById("cine");
-  if(!sec) return;
-  var food = document.getElementById("cineFood");
-  var layers = Array.prototype.slice.call(sec.querySelectorAll(".cine-layer"));
-  var labels = Array.prototype.slice.call(sec.querySelectorAll(".cine-label"));
-  var caps = Array.prototype.slice.call(sec.querySelectorAll("[data-cap]"));
-  var flames = document.getElementById("cineFlames");
-  var heat = document.getElementById("cineHeat");
-  var cut = document.getElementById("cineCut");
-  var build = document.getElementById("cineBuild");
-  var bar = document.getElementById("cineBar");
-  var word = sec.querySelector(".cine-word");
-  var scrollHint = document.getElementById("cineScroll");
-  var phases = Array.prototype.slice.call(sec.querySelectorAll("#cinePhases span"));
-  sec.querySelectorAll("[data-cine-item]").forEach(function(btn){
-    btn.addEventListener("click", function(){
-      var id = btn.getAttribute("data-cine-item");
-      var img = btn.querySelector("img");
-      if(typeof openItemDetail === "function") openItemDetail(id, img ? img.getAttribute("src") : null, btn);
-      else { var m = document.getElementById("menu"); if(m) m.scrollIntoView({behavior:"smooth"}); }
-    });
-  });
-  if(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches){
-    sec.classList.add("cine-static");
-    return;
-  }
-  function clamp(x){ return x < 0 ? 0 : x > 1 ? 1 : x; }
-  function seg(p, a, b){ var x = clamp((p - a) / (b - a)); return x * x * (3 - 2 * x); }
-  var capWindows = [[-0.2, 0, 0.10, 0.17], [0.26, 0.36, 0.50, 0.58], [0.56, 0.64, 0.72, 0.78], [0.76, 0.84, 0.885, 0.925]];
-  var ticking = false;
-  function update(){
-    ticking = false;
-    var total = sec.offsetHeight - window.innerHeight;
-    if(total <= 0) return;
-    var p = clamp(-sec.getBoundingClientRect().top / total);
-    var explode = seg(p, 0.12, 0.36) * (1 - seg(p, 0.52, 0.66));
-    var sear = seg(p, 0.56, 0.66) * (1 - seg(p, 0.72, 0.80));
-    var cutIn = seg(p, 0.76, 0.86);
-    var buildIn = seg(p, 0.90, 0.97);
-    var labelIn = seg(p, 0.27, 0.38) * (1 - seg(p, 0.50, 0.58));
-    var wrapH = food.offsetHeight || 400;
-    layers.forEach(function(l){
-      var dy = parseFloat(l.getAttribute("data-dy")) * explode * wrapH / 100;
-      var dx = parseFloat(l.getAttribute("data-dx")) * explode;
-      var rot = parseFloat(l.getAttribute("data-rot")) * explode;
-      l.style.transform = "translate(calc(-50% + " + dx + "%), " + dy + "px) rotate(" + rot + "deg)";
-    });
-    labels.forEach(function(lb){ lb.style.opacity = labelIn; });
-    var foodScale = (1 + seg(p, 0, 0.12) * 0.04 - explode * 0.13 + sear * 0.03) * (1 - cutIn * 0.12);
-    food.style.transform = "translateY(" + (explode * 3) + "%) scale(" + foodScale + ") rotate(" + (explode * -1.5) + "deg)";
-    food.style.opacity = 1 - seg(p, 0.76, 0.845);
-    food.style.visibility = cutIn > 0.72 ? "hidden" : "visible";
-    flames.style.opacity = sear;
-    flames.style.transform = "translateX(-50%) scaleY(" + (0.7 + sear * 0.45) + ")";
-    heat.style.opacity = sear;
-    cut.style.opacity = cutIn;
-    cut.style.transform = "translate(-50%, calc(-50% - " + (buildIn * 9) + "dvh)) scale(" + (1.09 - cutIn * 0.09 - buildIn * 0.06) + ")";
-    cut.style.visibility = cutIn < 0.02 ? "hidden" : "visible";
-    caps.forEach(function(c, i){
-      var w = capWindows[i];
-      var o = seg(p, w[0], w[1]) * (1 - seg(p, w[2], w[3]));
-      c.style.opacity = o;
-      c.style.transform = "translateY(" + ((1 - o) * 22) + "px)";
-      c.style.visibility = o < 0.02 ? "hidden" : "visible";
-    });
-    if(scrollHint) scrollHint.style.opacity = 1 - seg(p, 0.04, 0.12);
-    if(word) word.style.transform = "translateX(calc(-50% + " + (p * -7) + "vw))";
-    if(bar) bar.style.width = (p * 100) + "%";
-    var phase = p < 0.18 ? 0 : p < 0.54 ? 1 : p < 0.76 ? 2 : p < 0.90 ? 3 : 4;
-    phases.forEach(function(sp, i){ sp.classList.toggle("on", i === phase); });
-  }
-  function request(){ if(!ticking){ ticking = true; window.requestAnimationFrame(update); } }
-  window.addEventListener("scroll", request, {passive:true});
-  window.addEventListener("resize", request);
-  update();
-})();
 
 </script>
 
 
-</body>
+<script>document.addEventListener("DOMContentLoaded",function(){var v=document.querySelector(".hero-card video");if(v){v.muted=true;var p=v.play();if(p)p.catch(function(){});}});</script></body>
 </html>
