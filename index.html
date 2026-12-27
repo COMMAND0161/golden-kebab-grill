@@ -674,6 +674,16 @@ footer{padding:4px 16px 78px!important}
 @media(max-width:700px){.order-row{grid-template-columns:1fr}}
 .current-offers{max-width:1120px;margin:18px auto 0;padding:0 12px}.current-offers[hidden]{display:none!important}.current-offers h2{color:#f5e6c8;font-size:28px;margin:0 0 12px}.offer-card{background:linear-gradient(135deg,#3a1c00,#17100b);border:2px solid #f2b33d;border-radius:22px;padding:18px;color:#fff6e9;display:flex;gap:14px;align-items:center}.offer-icon{font-size:38px}.offer-card h3{margin:0;font-size:22px}.offer-card p{margin:4px 0;color:#ffd98a}.offer-price{font-size:24px;font-weight:900;color:#ffc244}.offer-card button{margin-left:auto;background:#25d366;border:0;border-radius:999px;padding:12px 16px;font-weight:900;cursor:pointer}
 .get-offers{max-width:1120px;margin:14px auto 0;padding:12px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;color:#f5e6c8}.get-offers small{display:block;color:#cbb98f;margin-top:2px}.get-offers button{background:#f2b33d;border:0;border-radius:999px;padding:11px 18px;font-weight:900;cursor:pointer;white-space:nowrap}
+</style><style id="return-nav-style">
+.return-nav{position:fixed;left:12px;bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 14px);z-index:55;display:flex;gap:8px;opacity:0;visibility:hidden;transform:translateY(14px);pointer-events:none;transition:opacity .22s ease,transform .22s ease,visibility .22s}
+.return-nav.show{opacity:1;visibility:visible;transform:none;pointer-events:auto}
+.return-nav button{border:2px solid #f2b33d;background:rgba(23,16,11,.96);color:#fff6e9;border-radius:999px;padding:12px 16px;font:800 15px/1 "Bricolage Grotesque",sans-serif;box-shadow:0 12px 30px rgba(0,0,0,.45);cursor:pointer;min-height:48px}
+.return-nav button:first-child{background:#f2b33d;color:#1c0d00}
+.return-nav button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+body.cart-open-bar .return-nav{bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 84px)}
+body.cart-open-bar .toast{bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 146px)}
+@media(max-width:430px){.return-nav{left:10px;right:10px}.return-nav button{flex:1;padding:12px 10px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){.return-nav{transition:none}}
 </style></head>
 <body>
 
@@ -751,6 +761,11 @@ footer{padding:4px 16px 78px!important}
 <div class="cartbar" id="cartBar">
   <button id="openCartBar" type="button"><span id="cartBarTxt">Carrello</span><span id="cartBarTotal">€0,00</span></button>
 </div>
+<nav class="return-nav" id="returnNav" aria-label="Menu return">
+  <button id="returnNo1" type="button">↑ Torna al n.1</button>
+  <button id="returnBest" type="button">★ Best Sellers</button>
+</nav>
+
 
 <div class="scrim" id="scrim"></div>
 
@@ -1165,13 +1180,46 @@ document.querySelectorAll("[data-food-file]").forEach(function(btn){btn.addEvent
   var key=btn.getAttribute("data-food-file");
   openFoodFile=(openFoodFile===key?null:key);
   document.querySelectorAll("[data-food-file]").forEach(function(b){b.setAttribute("aria-expanded",b.getAttribute("data-food-file")===openFoodFile?"true":"false");});
-  renderMenu();
+  renderMenu();updateReturnNav();
   if(openFoodFile)$("#menuRoot").scrollIntoView({behavior:"smooth",block:"start"});
+  setTimeout(updateReturnNav,450);
 });});
+
+function returnNavLabels(){
+  var no1=$("#returnNo1"),best=$("#returnBest"),nav=$("#returnNav");
+  if(no1){no1.textContent=lang==="it"?"↑ Torna al n.1":"↑ Back to No.1";no1.setAttribute("aria-label",lang==="it"?"Torna al primo piatto del menu principale, numero 1":"Back to the first main-menu dish, number 1");}
+  if(best){best.textContent="★ Best Sellers";best.setAttribute("aria-label",lang==="it"?"Torna ai Best Sellers":"Back to Best Sellers");}
+  if(nav)nav.setAttribute("aria-label",lang==="it"?"Ritorno nel menu":"Menu return");
+}
+function scrollToMenuTarget(el){
+  if(!el)return;
+  var header=document.querySelector("header.top");
+  var offset=(header?header.getBoundingClientRect().height:64)+12;
+  var top=el.getBoundingClientRect().top+window.scrollY-offset;
+  var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  window.scrollTo({top:Math.max(0,top),behavior:reduce?"auto":"smooth"});
+}
+function updateReturnNav(){
+  var nav=$("#returnNav");if(!nav)return;
+  var header=document.querySelector("header.top");
+  var offset=(header?header.getBoundingClientRect().height:64)+12;
+  var fileRoot=$("#menuRoot"),no1=document.getElementById("menuNo1");
+  var inOpenedFile=!!(openFoodFile&&fileRoot&&window.scrollY>=fileRoot.getBoundingClientRect().top+window.scrollY-offset-80);
+  var pastNo1=!!(no1&&window.scrollY>no1.getBoundingClientRect().top+window.scrollY-offset+40);
+  nav.classList.toggle("show",inOpenedFile||pastNo1);
+}
+(function(){
+  var no1Btn=$("#returnNo1"),bestBtn=$("#returnBest");
+  if(no1Btn)no1Btn.addEventListener("click",function(){scrollToMenuTarget(document.getElementById("menuNo1")||document.getElementById("main-menu"));});
+  if(bestBtn)bestBtn.addEventListener("click",function(){scrollToMenuTarget(document.getElementById("menu"));});
+  window.addEventListener("scroll",updateReturnNav,{passive:true});
+  window.addEventListener("resize",updateReturnNav);
+  returnNavLabels();updateReturnNav();
+})();
 function renderMainMenu(){
   var root=$("#mainMenuRoot");if(!root)return;root.innerHTML="";
   MENU.filter(function(m){return m.cat!=="__promo";}).sort(function(a,b){if(a.n==null&&b.n==null)return 0;if(a.n==null)return 1;if(b.n==null)return -1;return a.n-b.n;}).forEach(function(m){
-    var card=document.createElement("article");card.className="card";
+    var card=document.createElement("article");card.className="card";if(m.n===1)card.id="menuNo1";
     card.innerHTML='<div class="ph" data-detail="'+m.id+'"><img src="'+m.img+'" alt="'+itemName(m)+'" loading="lazy"></div>'+
     '<div class="body"><h3 data-detail="'+m.id+'">'+(m.n?'<span class="num-badge">'+m.n+'</span>':'')+itemName(m)+'</h3>'+
     '<div class="foot"><span class="price">'+eur(m.price)+'</span><button class="add" type="button" data-add="'+m.id+'">+ '+t("add")+'</button></div></div>';
@@ -1214,7 +1262,7 @@ function renderCart(){
   var tt = cartTotals();
   $("#cartCount").textContent = tt.count;
   var bar = $("#cartBar");
-  if(tt.count > 0){ bar.classList.add("show"); } else { bar.classList.remove("show"); }
+  if(tt.count > 0){ bar.classList.add("show"); document.body.classList.add("cart-open-bar"); } else { bar.classList.remove("show"); document.body.classList.remove("cart-open-bar"); }
   $("#cartBarTxt").textContent = t("viewCart") + " · " + tt.count + " " + t("items");
   $("#cartBarTotal").textContent = eur(tt.total);
   $("#totals").innerHTML =
@@ -1817,7 +1865,7 @@ function applyLang(){
   $("#langEn").classList.toggle("on", lang === "en");
   // rebuild cart names in current language
   cart.forEach(function(l){ l.name = itemName(findItem(l.id)); });
-  renderNav(); renderMenu(); renderMainMenu(); renderCart(); refreshTags();
+  renderNav(); renderMenu(); renderMainMenu(); renderCart(); refreshTags(); returnNavLabels(); updateReturnNav();
   if(typeof refreshDetailLang === "function") refreshDetailLang();
   if(typeof updateFbLabel === "function") updateFbLabel();
   if(typeof applyLiveToDom === "function") applyLiveToDom();
