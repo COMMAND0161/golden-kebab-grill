@@ -540,43 +540,70 @@ details{background:#1a120a;border:1px solid #5a3d18;border-radius:16px;padding:1
 </style>
 
 <script>
-/* Asset loader: decode .b64 assets in-page (fixes SW 404 root cause) */
+/* Asset loader v2: parallel parts, retries, priority hero video, lazy images near viewport, never-blank fallback */
 (function(){
- var cache={};
+ var cache={},queue=[],active=0,MAX=6;
  function mime(n){return n.endsWith('.webp')?'image/webp':n.endsWith('.png')?'image/png':n.endsWith('.mp4')?'video/mp4':'image/jpeg';}
- function fetchText(u){return fetch(u).then(function(r){if(!r.ok)throw 0;return r.text();});}
+ function fetchText(u){return fetch(u,{cache:'force-cache'}).then(function(r){if(!r.ok)throw 0;return r.text();});}
+ function fetchParts(path){
+   var jobs=[];for(var i=1;i<=8;i++){(function(i){jobs.push(fetchText(path+'.b64.part'+String(i).padStart(2,'0')).then(function(t){return[i,t];}).catch(function(){return[i,null];}));})(i);}
+   return Promise.all(jobs).then(function(rs){rs.sort(function(a,b){return a[0]-b[0];});
+     if(!rs[0][1])throw 0;var out=[];
+     for(var k=0;k<rs.length;k++){if(rs[k][1]==null)break;out.push(rs[k][1]);}
+     return out.join('');});
+ }
+ function loadOnce(path){return fetchText(path+'.b64').catch(function(){return fetchParts(path);}).then(function(b64){
+   var bin=atob(b64.replace(/\s/g,'')),bytes=new Uint8Array(bin.length);
+   for(var j=0;j<bin.length;j++)bytes[j]=bin.charCodeAt(j);
+   return URL.createObjectURL(new Blob([bytes],{type:mime(path)}));});}
  function load(path){
    if(cache[path])return cache[path];
-   cache[path]=fetchText(path+'.b64').catch(function(){
-     var parts=[],i=1;
-     function next(){return fetchText(path+'.b64.part'+String(i).padStart(2,'0')).then(function(t){parts.push(t);i++;return next();}).catch(function(){if(!parts.length)throw 0;return parts.join('');});}
-     return next();
-   }).then(function(b64){
-     var bin=atob(b64.replace(/\s/g,'')),bytes=new Uint8Array(bin.length);
-     for(var j=0;j<bin.length;j++)bytes[j]=bin.charCodeAt(j);
-     return URL.createObjectURL(new Blob([bytes],{type:mime(path)}));
-   });
+   var attempt=function(n){return loadOnce(path).catch(function(e){if(n<2)return new Promise(function(r){setTimeout(r,600*n);}).then(function(){return attempt(n+1);});throw e;});};
+   cache[path]=attempt(1);cache[path].catch(function(){delete cache[path];});
    return cache[path];
  }
+ function pump(){while(active<MAX&&queue.length){var job=queue.shift();active++;
+   job().then(done,done);}function done(){active--;pump();}}
+ function enqueue(fn,prio){if(prio)queue.unshift(fn);else queue.push(fn);pump();}
+ function playVideo(v){try{v.muted=true;v.defaultMuted=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');
+   var p=v.play();if(p&&p.catch)p.catch(function(){});}catch(e){}}
+ window.__gkPlayHero=function(){var v=document.querySelector('.hero-card video.bg');if(v&&v.getAttribute('src'))playVideo(v);};
+ document.addEventListener('visibilitychange',function(){if(!document.hidden)window.__gkPlayHero();});
+ ['touchstart','click','scroll'].forEach(function(ev){document.addEventListener(ev,function(){window.__gkPlayHero();},{passive:true,once:true});});
+ function apply(el,attr,v){
+   enqueue(function(){return load(v).then(function(u){
+     if(el.dataset['gkpending'+attr]!==v)return;
+     delete el.dataset['gkpending'+attr];el.setAttribute(attr,u);
+     if(el.tagName==='VIDEO'){el.load&&el.load();playVideo(el);
+       el.addEventListener('canplay',function(){playVideo(el);},{once:true});
+       el.addEventListener('loadeddata',function(){playVideo(el);},{once:true});}
+   }).catch(function(){
+     if(el.dataset['gkpending'+attr]!==v)return;delete el.dataset['gkpending'+attr];
+     if(el.tagName==='IMG'&&attr==='src'&&v!=='assets/logo.jpg'){
+       load('assets/logo.jpg').then(function(u){if(!el.getAttribute('src'))el.setAttribute('src',u);}).catch(function(){});
+     }});},el.tagName==='VIDEO'||attr==='poster');
+ }
+ var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){
+   es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);
+     var job=e.target.__gkjob;if(job){delete e.target.__gkjob;job();}}});
+ },{rootMargin:'700px 0px'}):null;
  function fix(el){
    ['src','poster'].forEach(function(attr){
      var v=el.getAttribute(attr);
      if(v&&v.indexOf('assets/')===0&&el.dataset['gkpending'+attr]!==v){
-       el.dataset['gk'+attr]=v; el.dataset['gkpending'+attr]=v; el.removeAttribute(attr);
-       load(v).then(function(u){
-         if(el.dataset['gkpending'+attr]!==v)return;
-         delete el.dataset['gkpending'+attr];
-         el.setAttribute(attr,u); if(el.tagName==='VIDEO')el.load&&el.load();
-       }).catch(function(){
-         if(el.dataset['gkpending'+attr]===v)delete el.dataset['gkpending'+attr];
-       });
-     }
-   });
+       el.dataset['gk'+attr]=v;el.dataset['gkpending'+attr]=v;el.removeAttribute(attr);
+       var lazy=el.tagName==='IMG'&&el.getAttribute('loading')==='lazy'&&io;
+       if(lazy){var prev=el.__gkjob;el.__gkjob=function(){if(prev)prev();apply(el,attr,v);};io.observe(el);}
+       else apply(el,attr,v);
+     }});
  }
- function scan(root){(root.querySelectorAll?root.querySelectorAll('img,video,source'):[]).forEach(fix); if(root.tagName&&/IMG|VIDEO|SOURCE/.test(root.tagName))fix(root);}
- new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1)scan(n);}); if(m.type==='attributes')fix(m.target);});})
+ function scan(root){if(root.querySelectorAll)root.querySelectorAll('video,img,source').forEach(fix);
+   if(root.tagName&&/IMG|VIDEO|SOURCE/.test(root.tagName))fix(root);}
+ new MutationObserver(function(ms){ms.forEach(function(m){
+   m.addedNodes.forEach(function(n){if(n.nodeType===1)scan(n);});
+   if(m.type==='attributes')fix(m.target);});})
    .observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['src','poster']});
- document.addEventListener('DOMContentLoaded',function(){scan(document);});
+ document.addEventListener('DOMContentLoaded',function(){scan(document);window.__gkPlayHero();});
  window.__gkAsset=load;
 })();
 </script>
@@ -684,6 +711,41 @@ body.cart-open-bar .return-nav{bottom:calc(max(env(safe-area-inset-bottom,0px),v
 body.cart-open-bar .toast{bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 146px)}
 @media(max-width:430px){.return-nav{left:10px;right:10px}.return-nav button{flex:1;padding:12px 10px;font-size:14px}}
 @media(prefers-reduced-motion:reduce){.return-nav{transition:none}}
+</style><style id="hero-logo-70">
+.hero-logo{width:min(70vw,540px)!important;height:auto!important;margin:0 auto 12px!important;display:block}
+.hero-txt{align-items:center!important;text-align:center!important}
+.hero-txt h1{text-align:center}
+.hero-cta{justify-content:center}
+@media(max-width:700px){.hero-card,.hero-txt{min-height:80vh!important}.hero-txt h1{font-size:clamp(27px,7.4vw,40px)!important}}
+</style><style id="dual-price">
+.price-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;width:100%}
+.price-row button{min-height:48px;border-radius:14px;font:800 15px/1.15 "Bricolage Grotesque","Manrope",sans-serif;cursor:pointer;padding:8px 6px}
+.price-row .p-single{background:var(--surface);color:var(--ink);border:2px solid var(--gold)}
+.price-row .p-menu{background:linear-gradient(135deg,#f2b33d,#e9a319);color:#1c0d00;border:2px solid #f2b33d}
+.price-row small{display:block;font-size:11px;font-weight:800;opacity:.85}
+.drink-sheet{position:fixed;left:0;right:0;bottom:0;z-index:90;background:var(--bg);color:var(--ink);border-radius:24px 24px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom,0px));display:none;box-shadow:0 -12px 40px rgba(0,0,0,.45)}
+.drink-sheet.open{display:block}
+.drink-sheet h3{font-family:"Bricolage Grotesque",sans-serif;margin:0 40px 4px 0;font-size:1.25rem}
+.drink-sheet p{margin:0 0 12px;color:var(--muted)}
+.drink-sheet .x{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.drink-sheet .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.drink-sheet .chips label{border:2px solid var(--line);border-radius:999px;padding:11px 14px;font-weight:800;cursor:pointer;background:var(--surface)}
+.drink-sheet .chips label:has(input:checked){border-color:#f2b33d;background:#f2b33d;color:#1c0d00}
+.drink-sheet .chips input{accent-color:#b97a06}
+.drink-sheet .btn{width:100%}
+</style><style id="dual-price-v2">
+.price-row{grid-template-columns:1fr 1fr 1fr!important}
+.price-row .p-add{background:var(--ink);color:var(--bg);border:2px solid var(--ink)}
+.price-row .p-single,.price-row .p-menu{opacity:.55}
+.price-row[data-choice="single"] .p-single{opacity:1;background:var(--gold);color:#1c0d00;border-color:var(--gold);box-shadow:0 6px 16px rgba(233,163,25,.35)}
+.price-row[data-choice="menu"] .p-menu{opacity:1;box-shadow:0 6px 16px rgba(233,163,25,.45);outline:3px solid #1c0d00;outline-offset:-3px}
+</style><style id="qty-stepper">
+.price-row{align-items:stretch}
+.p-mid{display:grid;grid-template-rows:1fr 1fr;gap:6px}
+.p-mid .qty{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;border:2px solid var(--line);border-radius:14px;background:var(--surface);overflow:hidden}
+.p-mid .qty button{min-height:0;height:100%;border:0;background:transparent;color:var(--ink);font:900 20px/1 "Bricolage Grotesque",sans-serif;cursor:pointer;padding:4px 0}
+.p-mid .qty b{text-align:center;font:900 17px/1 "Bricolage Grotesque",sans-serif}
+.p-mid .p-add{width:100%}
 </style></head>
 <body>
 
@@ -1158,6 +1220,61 @@ function renderNav(){}
 
 var FOOD_FILES={piadina:["n24","n19","n20","n23","n25","n26"],biriyani:["n39","n41","n38"],pizza:["n96","n98","n92","n93","n94","n95","n97","n99","n100","n101","n102","n103","n104","n105","n106","n107"]};
 var openFoodFile=null;
+
+/* Dual price on card: Single left, Menu right; Menu opens included-drink choice */
+function cardFoot(m){
+  if(!m.menuPrice) return '<div class="foot"><span class="price">'+eur(m.price)+'</span><button class="add" type="button" data-add="'+m.id+'">+ '+t("add")+'</button></div>';
+  var it=lang==="it";
+  return '<div class="price-row" data-choice="single">'+
+    '<button class="p-single" type="button" data-choice-btn="single" aria-pressed="true"><small>'+(it?"Solo":"Single")+'</small>'+eur(m.price)+'</button>'+
+    '<div class="p-mid"><div class="qty"><button type="button" data-qty-minus aria-label="Minus">−</button><b data-qty>1</b><button type="button" data-qty-plus aria-label="Plus">+</button></div>'+
+    '<button class="p-add" type="button" data-add-choice="'+m.id+'">+ '+t("add")+'</button></div>'+
+    '<button class="p-menu" type="button" data-choice-btn="menu" aria-pressed="false"><small>'+(it?"Menù + patatine e bibita":"Menu + chips & drink")+'</small>'+eur(m.menuPrice)+'</button></div>';
+}
+function wireCardButtons(root){
+  root.querySelectorAll("[data-add]").forEach(function(b){b.addEventListener("click",function(){addSimple(b.getAttribute("data-add"));});});
+  root.querySelectorAll(".price-row").forEach(function(row){
+    row.querySelectorAll("[data-choice-btn]").forEach(function(b){b.addEventListener("click",function(){
+      row.setAttribute("data-choice",b.getAttribute("data-choice-btn"));
+      row.querySelectorAll("[data-choice-btn]").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false");});
+    });});
+    var qEl=row.querySelector("[data-qty]"),qty=1;
+    row.querySelector("[data-qty-minus]").addEventListener("click",function(){if(qty>1)qty--;qEl.textContent=qty;});
+    row.querySelector("[data-qty-plus]").addEventListener("click",function(){if(qty<99)qty++;qEl.textContent=qty;});
+    var add=row.querySelector("[data-add-choice]");
+    if(add)add.addEventListener("click",function(){
+      if(row.getAttribute("data-choice")==="menu")openDrinkChoice(add.getAttribute("data-add-choice"),qty);
+      else addLine(add.getAttribute("data-add-choice"),qty,findItem(add.getAttribute("data-add-choice")).price,"");
+    });
+  });
+}
+var drinkSheetItem=null;
+function openDrinkChoice(id,qty){
+  qty=Math.max(1,Math.min(99,qty||1));
+  var m=findItem(id); if(!m||!m.menuPrice)return; drinkSheetItem=m;
+  var it=lang==="it", box=document.getElementById("drinkSheet");
+  if(!box){ box=document.createElement("div"); box.id="drinkSheet"; box.className="drink-sheet"; box.setAttribute("role","dialog"); box.setAttribute("aria-modal","true"); document.body.appendChild(box); }
+  box.innerHTML='<button class="x" type="button" aria-label="Close">✕</button>'+
+    '<h3>'+itemName(m)+' — '+(it?"Menù":"Menu")+' '+eur(m.menuPrice)+'</h3>'+
+    '<p>'+(it?"Patatine + bibita 330ml incluse. Scegli la bibita:":"Chips + 330ml drink included. Choose your drink:")+'</p>'+
+    '<div class="chips">'+DRINK_FLAVOURS.map(function(f,i){
+      return '<label><input type="radio" name="menuDrink" value="'+f.v+'" data-label="'+(it?f.it:f.en)+'"'+(i===0?" checked":"")+'> '+(it?f.it:f.en)+'</label>';}).join("")+'</div>'+
+    '<button class="btn btn-wa" type="button" id="drinkSheetAdd">'+t("add")+' ×'+qty+' · '+eur(m.menuPrice*qty)+'</button>';
+  box.classList.add("open"); $("#scrim").classList.add("open");
+  box.querySelector(".x").addEventListener("click",closeDrinkChoice);
+  box.querySelector("#drinkSheetAdd").addEventListener("click",function(){
+    var sel=box.querySelector('input[name="menuDrink"]:checked');
+    var label=sel?sel.getAttribute("data-label"):"";
+    var detail=(it?"Menù + patatine e bibita 330ml":"Menu + chips & 330ml drink")+" · "+(it?"Bibita inclusa: ":"Included drink: ")+label;
+    addLine(drinkSheetItem.id,qty,drinkSheetItem.menuPrice,detail);
+    closeDrinkChoice(); openDrawer();
+  });
+}
+function closeDrinkChoice(){
+  var box=document.getElementById("drinkSheet"); if(box)box.classList.remove("open");
+  if(!$("#drawer").classList.contains("open")) $("#scrim").classList.remove("open");
+  drinkSheetItem=null;
+}
 function renderMenu(){
   var root=$("#menuRoot"); if(!root)return; root.innerHTML="";
   if(!openFoodFile){root.classList.remove("open");return;}
@@ -1167,12 +1284,10 @@ function renderMenu(){
     var card=document.createElement("article");card.className="card";
     card.innerHTML='<div class="ph" data-detail="'+m.id+'"><img src="'+m.img+'" alt="'+itemName(m)+'" loading="lazy"></div>'+
     '<div class="body"><h3 data-detail="'+m.id+'">'+(m.n?'<span class="num-badge">'+m.n+'</span>':'')+itemName(m)+'</h3>'+
-    (m.menuPrice?'<span class="menu-price">'+(lang==="it"?"Menù + patatine e bibita 330ml ":"Menu + chips & 330ml drink ")+eur(m.menuPrice)+'</span>':'')+
-    ''+
-    '<div class="foot"><span class="price">'+eur(m.price)+'</span><button class="add" type="button" data-add="'+m.id+'">+ '+t("add")+'</button></div></div>';
+    cardFoot(m)+'</div>';
     grid.appendChild(card);});
   root.appendChild(grid);
-  root.querySelectorAll("[data-add]").forEach(function(b){b.addEventListener("click",function(){addSimple(b.getAttribute("data-add"));});});
+  wireCardButtons(root);
   root.querySelectorAll("[data-detail]").forEach(function(el){el.addEventListener("click",function(){openItemDetail(el.getAttribute("data-detail"),null,el);});});
   root.querySelectorAll("[data-detailbtn]").forEach(function(b){b.addEventListener("click",function(){openItemDetail(b.getAttribute("data-detailbtn"),null,b);});});
 }
@@ -1222,9 +1337,9 @@ function renderMainMenu(){
     var card=document.createElement("article");card.className="card";if(m.n===1)card.id="menuNo1";
     card.innerHTML='<div class="ph" data-detail="'+m.id+'"><img src="'+m.img+'" alt="'+itemName(m)+'" loading="lazy"></div>'+
     '<div class="body"><h3 data-detail="'+m.id+'">'+(m.n?'<span class="num-badge">'+m.n+'</span>':'')+itemName(m)+'</h3>'+
-    '<div class="foot"><span class="price">'+eur(m.price)+'</span><button class="add" type="button" data-add="'+m.id+'">+ '+t("add")+'</button></div></div>';
+    cardFoot(m)+'</div>';
     root.appendChild(card);});
-  root.querySelectorAll("[data-add]").forEach(function(b){b.addEventListener("click",function(){addSimple(b.getAttribute("data-add"));});});
+  wireCardButtons(root);
   root.querySelectorAll("[data-detail]").forEach(function(el){el.addEventListener("click",function(){openItemDetail(el.getAttribute("data-detail"),null,el);});});
 }
 
@@ -1349,6 +1464,13 @@ function detailList(m){
   return list;
 }
 function setupDetailViewer(m,imgSrc){var img=$("#detailImg");img.src=imgSrc||m.img;img.alt=itemName(m);}
+var DRINK_FLAVOURS = [
+  {v:"coca", it:"Coca-Cola 330ml", en:"Coca-Cola 330ml"},
+  {v:"fanta", it:"Fanta 330ml", en:"Fanta 330ml"},
+  {v:"sprite", it:"Sprite 330ml", en:"Sprite 330ml"},
+  {v:"te-limone", it:"Tè freddo al limone 330ml", en:"Lemon iced tea 330ml"},
+  {v:"acqua", it:"Acqua 0,5 Lt", en:"Mineral water 0.5 lt"}
+];
 var ADD_DRINKS = [
   {v:"none", p:0, it:"Nessuna bibita", en:"No drink"},
   {v:"coca", p:2.00, it:"Coca-Cola 330ml", en:"Coca-Cola 330ml"},
@@ -1879,7 +2001,7 @@ $("#langEn").addEventListener("click", function(){ lang = "en"; applyLang(); });
 $("#openCartTop").addEventListener("click", openDrawer);
 $("#openCartBar").addEventListener("click", openDrawer);
 $("#closeDrawer").addEventListener("click", closeDrawer);
-$("#scrim").addEventListener("click", function(){ closeDrawer(); closeSheet(); });
+$("#scrim").addEventListener("click", function(){ closeDrawer(); closeSheet(); closeDrinkChoice(); });
 document.addEventListener("keydown", function(e){ if(e.key === "Escape"){ closeSheet(); closeDrawer(); } });
 $("#sheetClose").addEventListener("click", closeSheet);
 $("#sheetMinus").addEventListener("click", function(){ if(sheetQty > 1) sheetQty--; $("#sheetQty").textContent = sheetQty; updateSheetBtn(); });
@@ -2181,5 +2303,5 @@ if(location.hash.indexOf("#item-") === 0) openItemDetail(location.hash.slice(6))
 </script>
 
 
-<script>document.addEventListener("DOMContentLoaded",function(){var v=document.querySelector(".hero-card video");if(v){v.muted=true;var p=v.play();if(p)p.catch(function(){});}});</script></body>
+<script>document.addEventListener("DOMContentLoaded",function(){if(window.__gkPlayHero)window.__gkPlayHero();setTimeout(function(){if(window.__gkPlayHero)window.__gkPlayHero();},1200);setTimeout(function(){if(window.__gkPlayHero)window.__gkPlayHero();},3500);});</script></body>
 </html>
