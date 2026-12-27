@@ -612,7 +612,27 @@ details{background:#1a120a;border:1px solid #5a3d18;border-radius:16px;padding:1
  window.__gkAsset=load;
 })();
 </script>
-</head>
+<style id="compact-luxury">
+.hero{padding:10px 12px 4px}.hero-card{min-height:0!important;border:1px solid #8a6428;border-radius:22px;overflow:hidden;background:#120c06}
+.hero-card .bg{height:100%;object-fit:cover;object-position:center}
+.hero-txt{padding:22px 18px 18px!important;background:linear-gradient(90deg,rgba(10,6,3,.88),rgba(10,6,3,.45))}
+.hero-logo{width:92px!important;height:auto;border-radius:12px}
+.hero-txt h1{font-size:clamp(30px,8vw,54px)!important;line-height:1.02;margin:10px 0}
+.missed{display:none!important}
+.best{padding-top:18px!important}.best-head h2{color:#f5e6c8!important}.best-head p{color:#d8c49a!important}
+@media(max-width:700px){
+ .top-in{padding:8px 10px!important}.brand b{font-size:15px!important}.brand span{display:none}
+ .hero-txt{padding:18px 16px 16px!important}.hero-logo{width:76px!important}
+ .hero-badges span{font-size:12px!important;padding:6px 9px!important}
+ .hero-cta .btn{flex:1 1 30%;text-align:center;padding:13px 8px!important;font-size:14px!important}
+ .quick{display:grid!important;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:8px 12px!important}
+ .quick a{font-size:13px!important;padding:12px 4px!important;text-align:center}
+ .best-grid{grid-template-columns:1fr 1fr!important;gap:10px!important;padding:0 12px}
+ .best-card h3,.best-card b{font-size:15px!important}
+ .best-head h2{font-size:26px!important}
+ body{font-size:16px}
+}
+</style></head>
 <body>
 
 <header class="top">
@@ -640,124 +660,10 @@ details{background:#1a120a;border:1px solid #5a3d18;border-radius:16px;padding:1
 
 
 
-<section class="ember-hero" id="home" aria-label="Golden Kebab and Grill — The Art of Fire">
- <div class="ember-grid">
-  <div>
-   <div class="ember-kicker">Golden Kebab &amp; Grill · Roma · 100% Halal</div>
-   <h1>The Art of Fire.<br><em>The Soul of Flavour.</em></h1>
-   <p class="ember-sub">Charcoal grill, kebab, pizza, pasta and biryani in Via Gela 31. Explore the dish in real-time 3D, then order pickup on WhatsApp or delivery on Glovo — fast, clear, no account needed.</p>
-   <div class="ember-badges"><span>Open daily 07:30–23:59</span><span>Via Gela 31, 00182 Roma</span><span>WhatsApp pickup</span><span>Glovo delivery</span></div>
-   <div class="ember-ctas">
-    <a class="cta-fire" href="#menu">Explore the Menu</a>
-    <a class="cta-ghost" href="https://wa.me/393508014520?text=Ciao%20Golden%20Kebab%20%26%20Grill%2C%20vorrei%20ordinare%20per%20ritiro." target="_blank" rel="noopener">Order Pickup</a>
-    <a class="cta-ghost" href="#reserve">Reserve Request</a>
-   </div>
-   <p class="ember-note">Real-time stylised 3D (Three.js/WebGL) — drag to rotate, scroll to open the layers. Dish photos in the menu show the real items.</p>
-  </div>
-  <div class="ember-stage">
-   <div class="ember-act" id="emberAct">ACT 01 · THE WORLD OF GOLDEN</div>
-   <canvas id="emberCanvas" aria-label="Interactive 3D signature kebab burger. Drag to rotate."></canvas>
-   <img id="emberFallback" src="assets/food-piadina-kebab-menu-complete-v2.jpg" alt="Menù Piadina Kebab with fries and 330ml drink" style="display:none;width:100%;height:440px;object-fit:cover">
-   <div class="ember-controls">
-    <button type="button" id="emberZoomOut" aria-label="Zoom out">− Zoom</button>
-    <button type="button" id="emberReset">Reset view</button>
-    <button type="button" id="emberZoomIn" aria-label="Zoom in">+ Zoom</button>
-   </div>
-  </div>
- </div>
-</section>
-<section class="cine" id="cine" aria-label="Golden Kebab — esperienza 3D a scorrimento">
-  <div class="cine-track">
-    <div class="cine-stage">
-      <div class="cine-word" aria-hidden="true">GOLDEN</div>
-      <div class="cine-meta">
-        <span data-i="cineMeta1">Golden Kebab &amp; Grill · Via Gela 31, Roma</span>
-        <span data-i="cineMeta2">100% Halal · Aperto 07:30–23:59</span>
-      </div>
-      <div class="cine-foodwrap">
-        <div class="cine-flames" id="cineFlames" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-        <div class="cine-food" id="cineFood" role="img" aria-label="Beef Burger Golden — pane dorato, insalata, pomodoro, salse, manzo e formaggio fuso">
-          <div class="cine-layer" data-band="1" data-dy="-27" data-dx="-2" data-rot="-2.5">
-            <img src="assets/cine-layer-bun-top.webp" alt="" />
-            <span class="cine-label r" style="top:46%"><span class="dot"></span><span class="line"></span><span class="txt" data-i="cineL1">Pane brioche dorato</span></span>
-          </div>
-          <div class="cine-layer" data-band="2" data-dy="-11" data-dx="2.5" data-rot="1.6">
-            <img src="assets/cine-layer-veg.webp" alt="" />
-            <span class="cine-label l" style="top:50%"><span class="dot"></span><span class="line"></span><span class="txt" data-i="cineL2">Insalata, pomodoro e salse</span></span>
-          </div>
-          <div class="cine-layer" data-band="3" data-dy="10" data-dx="-2" data-rot="-1.4">
-            <img src="assets/cine-layer-patty.webp" alt="" />
-            <span class="cine-label r" style="top:52%"><span class="dot"></span><span class="line"></span><span class="txt" data-i="cineL3">Manzo e formaggio fuso</span></span>
-          </div>
-          <div class="cine-layer" data-band="4" data-dy="22" data-dx="1.5" data-rot="2">
-            <img src="assets/cine-layer-bun-base.webp" alt="" />
-            <span class="cine-label l" style="top:54%"><span class="dot"></span><span class="line"></span><span class="txt" data-i="cineL4">Base tostata</span></span>
-          </div>
-        </div>
-      </div>
-      <div class="cine-heat" id="cineHeat" data-i="cineHeat">FIAMMA VIVA · GRILL</div>
-      <div class="cine-cut" id="cineCut">
-        <img src="assets/orbit-piadina-kebab-menu-front.jpg" alt="Menù Piadina Kebab aperta — kebab a fette, insalata, pomodoro, cipolla rossa e salsa bianca, con patatine e una bibita da 330ml" />
-      </div>
-      <div class="cine-caps">
-        <div class="cine-cap" data-cap>
-          <span class="k" data-i="cineK1">Esperienza Golden</span>
-          <h2 data-i="cineH1">Strato dopo <em>strato.</em></h2>
-          <p data-i="cineP1">Scorri piano: il burger si apre davanti a te, poi arriva la griglia, l’interno della piadina e la tua scelta.</p>
-        </div>
-        <div class="cine-cap" data-cap>
-          <span class="k" data-i="cineK2">Vista esplosa</span>
-          <h2 data-i="cineH2">Ogni strato, <em>al suo posto.</em></h2>
-          <p data-i="cineP2">Pane dorato, verdure fresche e salse, manzo con formaggio che si scioglie. Niente di nascosto.</p>
-        </div>
-        <div class="cine-cap" data-cap>
-          <span class="k" data-i="cineK3">La griglia</span>
-          <h2 data-i="cineH3">Caldo, succoso, <em>appena fatto.</em></h2>
-          <p data-i="cineP3">Gli strati tornano insieme sulla fiamma: carne dorata, formaggio fuso e pane tostato.</p>
-        </div>
-        <div class="cine-cap" data-cap>
-          <span class="k" data-i="cineK4">Dentro la piadina</span>
-          <h2 data-i="cineH4">Guarda <em>dentro.</em></h2>
-          <p data-i="cineP4">Kebab a fette, insalata, pomodoro, cipolla rossa e salsa bianca. Nel menù: patatine e bibita 330ml.</p>
-        </div>
-        <div class="cine-scroll" id="cineScroll"><span data-i="cineScroll">Scorri</span><b aria-hidden="true">⌄</b></div>
-      </div>
-      <div class="cine-progress" aria-hidden="true">
-        <div class="cine-phases" id="cinePhases">
-          <span data-i="cinePh1">Golden</span><span data-i="cinePh2">Strati</span><span data-i="cinePh3">Griglia</span><span data-i="cinePh4">Dentro</span><span data-i="cinePh5">Crea il tuo</span>
-        </div>
-        <div class="cine-bar"><i id="cineBar"></i></div>
-      </div>
-    </div>
-  </div>
-      <div class="cine-build" id="cineBuild">
-        <h2 data-i="cineBuildT">Crea il tuo Golden</h2>
-        <p data-i="cineBuildP">Scegli la base: nella scheda del piatto personalizzi piccante, verdure e salse, poi aggiungi al carrello.</p>
-        <div class="cine-choices">
-          <button class="cine-choice" type="button" data-cine-item="n24">
-            <img src="assets/orbit-piadina-kebab-menu-front.jpg" alt="Menù Piadina Kebab con patatine e bibita 330ml" loading="lazy" />
-            <span class="cb"><b data-i="cineC1">Menù Piadina Kebab</b><span data-i="cineC1s">Piadina kebab + patatine + bibita 330ml</span><span class="go" data-i="cineOpen">Apri e personalizza ›</span></span>
-          </button>
-          <button class="cine-choice" type="button" data-cine-item="n5">
-            <img src="assets/orbit-beef-burger-front.jpg" alt="Beef Burger con formaggio fuso, insalata e pomodoro" loading="lazy" />
-            <span class="cb"><b data-i="cineC2">Menù Beef Burger</b><span data-i="cineC2s">Manzo, formaggio, insalata, pomodoro, salse</span><span class="go" data-i="cineOpen">Apri e personalizza ›</span></span>
-          </button>
-          <button class="cine-choice" type="button" data-cine-item="n1">
-            <img src="assets/orbit-chicken-burger-front.jpg" alt="Chicken Burger croccante con insalata e salse" loading="lazy" />
-            <span class="cb"><b data-i="cineC3">Chicken Burger</b><span data-i="cineC3s">Pollo croccante, insalata, maionese, ketchup</span><span class="go" data-i="cineOpen">Apri e personalizza ›</span></span>
-          </button>
-          <button class="cine-choice" type="button" data-cine-item="n98">
-            <img src="assets/orbit-pizza-kebab-front.jpg" alt="Pizza Kebab con mozzarella, pomodoro e cipolla rossa" loading="lazy" />
-            <span class="cb"><b data-i="cineC4">Pizza Kebab</b><span data-i="cineC4s">Kebab, mozzarella, pomodoro, cipolla</span><span class="go" data-i="cineOpen">Apri e personalizza ›</span></span>
-          </button>
-        </div>
-      </div>
-</section>
-
 <div class="hero">
   <div class="hero-card">
-    <img class="bg" src="assets/restaurant.jpg" alt="Interno di Golden Kebab & Grill con il banco, lo spiedo del kebab e l'insegna luminosa" />
-    <video class="bg" autoplay muted loop playsinline preload="metadata" poster="assets/hero-golden-v30.jpg" aria-hidden="true"><source src="assets/hero-loop.mp4" type="video/mp4" /></video>
+    <img class="bg" src="assets/food-piadina-kebab-menu-complete-v2.jpg" alt="Interno di Golden Kebab & Grill con il banco, lo spiedo del kebab e l'insegna luminosa" />
+    
     <div class="hero-shade"></div>
     <div class="hero-txt">
       <img class="hero-logo" src="assets/logo.jpg" alt="Logo Golden Kebab &amp; Grill — Kebab, Grill, Pizza, Pasta" />
@@ -3340,66 +3246,6 @@ if(location.hash.indexOf("#item-") === 0) openItemDetail(location.hash.slice(6))
 
 </script>
 
-<script src="three.min.js"></script>
-<script>
-(function(){
- var canvas=document.getElementById('emberCanvas'),act=document.getElementById('emberAct');
- function fallback(){canvas.style.display='none';document.getElementById('emberFallback').style.display='block';act.textContent='SIGNATURE · GOLDEN KEBAB';}
- if(!window.THREE){fallback();return;}
- try{
- var renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true,alpha:true});
- renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;
- var scene=new THREE.Scene();scene.fog=new THREE.Fog(0x120c06,9,18);
- var camera=new THREE.PerspectiveCamera(42,1.4,.1,100);var dist=8.4;
- var group=new THREE.Group();scene.add(group);
- scene.add(new THREE.AmbientLight(0xffe0b3,.75));
- var key=new THREE.DirectionalLight(0xffd9a0,2.2);key.position.set(4,6,5);key.castShadow=true;scene.add(key);
- var rim=new THREE.PointLight(0xff6a1a,18,12);rim.position.set(-4,2,-3);scene.add(rim);
- function mat(c,r){return new THREE.MeshStandardMaterial({color:c,roughness:r||.65,metalness:.05});}
- function add(mesh,y){mesh.position.y=y;mesh.castShadow=true;mesh.receiveShadow=true;mesh.userData.y=y;group.add(mesh);return mesh;}
- var plate=add(new THREE.Mesh(new THREE.CylinderGeometry(2.35,1.9,.16,48),mat(0x2a1c10,.35)),-1.55);
- var bunB=add(new THREE.Mesh(new THREE.CylinderGeometry(1.65,1.5,.42,48),mat(0xd9963f,.8)),-1.25);
- var lettuce=add(new THREE.Mesh(new THREE.TorusGeometry(1.45,.22,12,48),mat(0x6fae3f,.9)),-.92);lettuce.rotation.x=Math.PI/2;
- var tomato=add(new THREE.Mesh(new THREE.CylinderGeometry(1.42,1.42,.18,48),mat(0xc93a22,.55)),-.72);
- var meat=new THREE.Group();meat.userData.y=-.35;group.add(meat);
- for(var i=0;i<9;i++){var s=new THREE.Mesh(new THREE.BoxGeometry(2.5,.16,.62),mat(i%2?0x7a3b16:0x93501f,.75));s.position.set(Math.sin(i)*.18,i*.11-.4,Math.cos(i*1.7)*.35);s.rotation.y=i*.55;s.castShadow=true;meat.add(s);}
- var sauce=add(new THREE.Mesh(new THREE.TorusGeometry(1.15,.13,10,48),mat(0xfff1d6,.4)),.28);sauce.rotation.x=Math.PI/2;
- var onion=add(new THREE.Mesh(new THREE.TorusGeometry(.95,.07,8,40),mat(0xe8d7ff,.5)),.48);onion.rotation.x=Math.PI/2;
- var bunT=add(new THREE.Mesh(new THREE.SphereGeometry(1.68,48,24,0,Math.PI*2,0,Math.PI/2),mat(0xe0a44a,.8)),.62);bunT.scale.y=.72;
- for(var j=0;j<26;j++){var seed=new THREE.Mesh(new THREE.SphereGeometry(.045,8,6),mat(0xfff3cf,.6));var a=j*2.4,r=.45+(j%5)*.22;seed.position.set(Math.cos(a)*r,1.72-Math.abs(r)*.32,Math.sin(a)*r);bunT.parent.add(seed);seed.userData.y=seed.position.y;seed.userData.seed=true;}
- var embers=new THREE.Points(new THREE.BufferGeometry(),new THREE.PointsMaterial({color:0xff8a2a,size:.055,transparent:true,opacity:.9}));
- var pos=[];for(var k=0;k<180;k++)pos.push((Math.random()-.5)*7,Math.random()*4-1.8,(Math.random()-.5)*5);
- embers.geometry.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));scene.add(embers);
- var layers=[bunT,onion,sauce,meat,tomato,lettuce,bunB],off=[1.5,1.05,.75,.25,-.15,-.45,-.8];
- var rotY=.5,rotX=.18,targetY=.5,targetX=.18,drag=false,px=0,py=0;
- canvas.addEventListener('pointerdown',function(e){drag=true;px=e.clientX;py=e.clientY;canvas.setPointerCapture(e.pointerId);});
- canvas.addEventListener('pointermove',function(e){if(!drag)return;targetY+=(e.clientX-px)*.01;targetX=Math.max(-.5,Math.min(.7,targetX+(e.clientY-py)*.006));px=e.clientX;py=e.clientY;});
- ['pointerup','pointercancel'].forEach(function(ev){canvas.addEventListener(ev,function(){drag=false;});});
- document.getElementById('emberZoomIn').onclick=function(){dist=Math.max(4.8,dist-.7);};
- document.getElementById('emberZoomOut').onclick=function(){dist=Math.min(10,dist+.7);};
- document.getElementById('emberReset').onclick=function(){dist=8.4;targetY=.5;targetX=.18;};
- var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
- function resize(){var w=canvas.clientWidth,h=canvas.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
- addEventListener('resize',resize);resize();
- var acts=['ACT 01 · THE WORLD OF GOLDEN','ACT 02 · FIRST IMPRESSION','ACT 03 · INGREDIENT ANATOMY','ACT 04 · THE FIRE','ACT 05 · REASSEMBLY','ACT 06 · SIGNATURE COLLECTION'];
- function frame(t){
-   requestAnimationFrame(frame);
-   var r=canvas.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
-   var p=reduced?0:Math.max(0,Math.min(1,(-r.top+innerHeight*.15)/(innerHeight*.85)));
-   var explode=Math.sin(Math.min(1,p*1.15)*Math.PI);
-   layers.forEach(function(l,i){l.position.y=l.userData.y+off[i]*explode;});
-   group.children.forEach(function(c){if(c.userData.seed)c.position.y=c.userData.y+1.5*explode;});
-   rim.intensity=10+explode*22;embers.rotation.y=t*.00008;
-   if(!drag&&!reduced)targetY+=.0022;
-   rotY+=(targetY-rotY)*.08;rotX+=(targetX-rotX)*.08;
-   group.rotation.y=rotY;group.rotation.x=rotX;
-   camera.position.set(0,1.1,dist);camera.lookAt(0,0,0);
-   act.textContent=acts[Math.min(5,Math.floor(p*6))];
-   renderer.render(scene,camera);
- }
- requestAnimationFrame(frame);
- }catch(e){fallback();}
-})();
-</script>
+
 </body>
 </html>
